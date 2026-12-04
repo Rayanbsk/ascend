@@ -294,4 +294,4 @@ return `<div style="display:flex;justify-content:space-between;align-items:cente
 function saveP(){S.p.name=($('#pn').value||'').trim().slice(0,20);const n=s=>parseFloat(String($(s).value).replace(',','.'))||0;S.p.h=n('#ph');S.p.sg=Math.min(14,Math.round(n('#pw')));S.p.start=n('#ps');S.p.goal=n('#pg');sv();R();alert('Enregistré ✅')}
 function addW(){const v=parseFloat(String($('#nw').value).replace(',','.'));if(!v)return;S.p.w.push({d:Date.now(),w:v});if(!S.p.start)S.p.start=v;sv();R()}
 applyTh();R();if(S.act)wR();
-</script><script src="cards.js"></script><script>try{R();if(S.act)wR()}catch(e){}</script></body></html>
+</script><script src="cards.js"></script><script>try{if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js'))}catch(e){}</script><script>try{R();if(S.act)wR()}catch(e){}</script></body></html>
