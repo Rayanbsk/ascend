@@ -180,7 +180,7 @@ function pGo(t){pT=t;R()}
 function pNav(){return `<div style='position:sticky;top:env(safe-area-inset-top,0px);z-index:4;background:#0a0a12f2;padding:6px 0 8px;margin:-6px 0 8px'><div class='two'>${[['me','','Moi'],['body','','Corps'],['set','','Réglages']].map(t=>`<button class='btn ${pT==t[0]?'r':''}' style='margin:0;padding:8px 2px;font-size:14px' onclick='pGo("${t[0]}")'>${t[2]}</button>`).join('')}</div></div>`}
 function pProf(){const p=S.p,w=p.w,cur=w.length?w[w.length-1].w:(p.start||0),st=p.start||(w[0]?w[0].w:0),imc=p.h&&cur?cur/Math.pow(p.h/100,2):0,cat=imc<18.5?'Maigreur':imc<25?'Normal':imc<30?'Surpoids':'Obésité';
 var pct=p.goal&&st&&cur&&st!=p.goal?Math.max(0,Math.min(100,(st-cur)/(st-p.goal)*100)):0,rest=p.goal&&cur?Math.abs(cur-p.goal):0;
-var o=`<div style="display:flex;justify-content:space-between;align-items:center;padding:6px 0 16px"><div><h1 style="margin-bottom:2px">${S.p.name?esc(S.p.name):'Profil'}</h1><small style="display:flex;align-items:center;gap:5px;margin-top:2px;color:${((S.q&&S.q.pr)||0)>0?'#ff6b6b':'var(--m)'};white-space:nowrap">${prImg((S.q&&S.q.pr)||0,34)}<span>${prL()}${hq('pr')}</span></small></div><div style="display:flex;align-items:center;gap:10px">${S.ti?ttlB(S.ti):''}${avt(S.fr,64)}</div></div>`+pNav();
+var o=`<div style="display:flex;justify-content:space-between;align-items:center;padding:6px 0 16px"><div><h1 style="margin-bottom:2px">${S.p.name?esc(S.p.name):'Profil'}</h1><small style="display:flex;align-items:center;gap:5px;margin-top:2px;color:${((S.q&&S.q.pr)||0)>0?'#ff6b6b':'var(--m)'};white-space:nowrap">${prImg((S.q&&S.q.pr)||0,34)}<span>${prL()}${hq('pr')}</span></small></div><div style="display:flex;align-items:center;gap:10px">${hdrB()}${avt(S.fr,64)}</div></div>`+pNav();
 if(pT=='body'){let ch='';if(w.length>1){const d=w.slice(-30),mn=Math.min(...d.map(x=>x.w))-1,mx=Math.max(...d.map(x=>x.w))+1;ch=`<svg viewBox="0 0 300 100" style="width:100%"><polyline fill="none" stroke="#ef4444" stroke-width="2.5" points="${d.map((x,i)=>`${i*300/(d.length-1)},${95-(x.w-mn)/(mx-mn)*90}`).join(' ')}"/></svg>`}
 o+=`<div class="card"><div class="two"><div style="flex:1;text-align:center"><small>Poids</small><h2 style="margin:4px 0">${cur?cur+' kg':'—'}</h2></div><div style="flex:1;text-align:center"><small>IMC</small><h2 style="margin:4px 0">${imc?imc.toFixed(1):'—'}</h2><small>${imc?cat:''}</small></div><div style="flex:1;text-align:center"><small>Taille</small><h2 style="margin:4px 0">${p.h?p.h+' cm':'—'}</h2></div></div></div>
 <div class="card"><h3>Objectif</h3><div class="pb"><div style="width:${pct}%"></div></div><div style="display:flex;justify-content:space-between;margin-top:6px"><b>${pct.toFixed(0)} % atteint</b><span class="m">${p.goal?(rest?rest.toFixed(1)+' kg restants':'Objectif atteint 🎉'):'Renseigne ton poids visé dans l’onglet Réglages'}</span></div></div>
@@ -210,7 +210,7 @@ function rankCard(r){const d=r.d,last=r.x>=DV.length-1,p=last?100:(r.pm-r.a)/d.c
 function bossCard(full){const k=qInit(),i=bossInfo(k),p=Math.min(100,i.dmg/i.hp*100),w=i.W.bkw||0,z=full?96:64;return `<div class='card' style='border-color:#f97316'><div style='display:flex;align-items:center;gap:12px'><div style='width:${z}px;flex:none'>${cBossPortrait(i.n,z)}</div><div style='flex:1'><small>Boss n°${i.n+1}</small><h3>${i.b[1]}</h3></div>${w?`<span class='chip p'>${w} vaincu${w>1?'s':''} cette sem. ✔</span>`:''}</div>${w>=2?`<div style='margin-top:8px;color:#f97316;font-style:italic;font-size:14px'>⚔️ Quota de la semaine atteint (2/2). Le prochain boss t’attend lundi : fais de nouvelles séances pour l’affronter.</div>`:''}<div class='pb' style='margin:8px 0'><div style='width:${100-p}%'></div></div><small>PV ${Math.max(0,i.hp-i.dmg).toLocaleString('fr-FR')} / ${i.hp.toLocaleString('fr-FR')}</small>${full?`<div class='m' style='font-size:13px;margin-top:8px'>Dégâts : 1 kg soulevé = 1 dégât · séance +1 000 · quête validée +1 500 · surprise +2 000 · objectif de séances +1 000. Tant qu'un boss est debout, tes dégâts s'accumulent, même d'une semaine à l'autre. Le surplus passe au boss suivant, mais 2 boss max par semaine : une fois le quota atteint, les dégâts en trop sont perdus. +10 % de PV par boss vaincu, plafond +200 %. Victoire : +${Math.round(40*i.hp/25000)*bo()} ⭐.</div>`:''}</div>`}
 function hBar(st,r){var pr=(S.q&&S.q.pr)||0;return `<div class="card" style="display:flex;justify-content:space-around;text-align:center;padding:10px 6px;gap:4px"><div><small>Série${hq('w')}</small><br><b>🔥 ${st.st} sem.${S.q.gel?' · ❄️ '+S.q.gel:''}</b></div><div><small>Rang${hq('pm')}</small><br><b style="color:${r.d.c}">${r.d.i} ${r.d.lab}</b></div><div><small>Prestige${hq('pr')}</small><br><b style="color:${pr>0?'#ff6b6b':'inherit'};display:flex;align-items:center;justify-content:center;gap:4px;height:30px">${prImg(pr,32)}${pr>=10?'MAX':pr}</b></div></div>`}
 function dash(){const k=qInit(),H=S.hist.filter(h=>wkey(h.t0)==k),st=stat(),r=rk(),days=['L','M','M','J','V','S','D'],dn=new Set(H.map(h=>(new Date(h.t0).getDay()+6)%7)),td=(new Date().getDay()+6)%7,l=S.hist.length?S.hist[S.hist.length-1]:null,dd=l?Math.floor((Date.now()-l.t0)/864e5):-1,b=bossCheck();if(S.q.gu){S.q.gu=0;sv();setTimeout(()=>toast('Gel utilisé : ta série est sauvée. Il t’en reste '+(S.q.gel||0)),300)}else if(b)toast(b);
-var o=`<div style="display:flex;justify-content:space-between;align-items:center;padding:4px 0 14px"><h1 style="min-width:0">Salut ${S.p.name?esc(S.p.name)+' ':''}</h1><div style="display:flex;align-items:center;gap:8px">${S.ti?ttlB(S.ti):''}${avt(S.fr,50)}</div></div>`+hBar(st,r);
+var o=`<div style="display:flex;justify-content:space-between;align-items:center;padding:4px 0 14px"><h1 style="min-width:0">Salut ${S.p.name?esc(S.p.name)+' ':''}</h1><div style="display:flex;align-items:center;gap:8px">${hdrB()}${avt(S.fr,50)}</div></div>`+hBar(st,r);
 if(S.ses.length){const ix=S.ses.findIndex(s=>s.name==(l?l.name:'')),n=S.ses[(ix+1)%S.ses.length];o+=`<div class="card" style="border:2px solid var(--ol,#3a4150)"><small>Séance du jour</small><h2 style="margin:2px 0 4px">${esc(n.name)}</h2><div class="m" style="font-size:14px">${n.exos.slice(0,4).map(e=>esc(LIB[e.i].n)).join(' · ')}${n.exos.length>4?' …':''}</div><button class="btn r" style="font-size:18px;padding:16px" onclick="wStart('${n.id}')">▶ Commencer ma séance</button></div>`}else o+=`<div class="card"><h3>Bienvenue !</h3><div class="m" style="font-size:14px">Crée ta première séance pour démarrer.</div><button class="btn r" onclick="T('train')">Aller à l’entraînement</button></div>`;
 if(dd>=3)o+=`<div class="m" style="font-size:14px;margin:-4px 0 10px">😴 ${dd} jours sans séance. Un petit retour en douceur ?</div>`;
 o+='<!--WK-->';
@@ -1060,7 +1060,7 @@ function pRow(ty,cur,key,none,mk){PEL=PEL.length?PEL:[];var L=pOwned(ty),h='<div
 items.forEach(function(x){var k=PEL.push([key,x[1]])-1,on=(cur||'')==x[1];h+='<div onclick="pEq('+k+')" style="flex:none;width:92px;scroll-snap-align:start;text-align:center;padding:10px 6px;border-radius:12px;background:#0e141b;border:2px solid '+(on?'var(--r,#38e8ff)':'#2a303b')+';cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:92px"><div style="display:flex;align-items:center;justify-content:center;min-height:50px">'+mk(x)+'</div><small style="font-size:11px;line-height:1.15">'+esc(x[0])+(on?' ✔':'')+'</small></div>'});
 return h+'</div>'+(L.length?'':'<small class="m">Rien de débloqué pour l’instant.</small>')}
 function pEq(k){var a=PEL[k];if(!a)return;S[a[0]]=a[1];sv();applyTh();R()}
-function pEdBody(){PEL=[];var p=S.p,o='<div class="card" style="text-align:center"><div style="display:flex;justify-content:center;align-items:center;gap:14px">'+(S.ti?ttlB(S.ti):'')+avt(S.fr,84)+'</div></div>';
+function pEdBody(){PEL=[];var p=S.p,o='<div class="card" style="text-align:center"><div style="display:flex;justify-content:center;align-items:center;gap:14px">'+hdrB()+avt(S.fr,84)+'</div></div>';
 o+='<div class="card"><h3>Photo et pseudo</h3><div class="two"><label class="btn" style="display:block;margin:0;text-align:center">Changer la photo<input type="file" accept="image/*" style="display:none" onchange="pickImg(this)"></label>'+(p.img?'<button class="btn d" style="margin:0" onclick="S.p.img=\'\';sv();R()">Retirer</button>':'')+'</div><small style="display:block;margin-top:10px">Pseudo</small><input id="pedn" maxlength="20" placeholder="Ton pseudo" value="'+esc(p.name||'')+'"><button class="btn g" onclick="pEdName()">Enregistrer le pseudo</button></div>';
 o+='<div class="card"><h3>Titre</h3>'+pRow('title',S.ti,'ti',0,function(x){return ttlB(x[1])})+'</div>';
 o+='<div class="card"><h3>Cadre</h3>'+pRow('frame',S.fr,'fr',1,function(x){return avt(x[1],50)})+'</div>';
@@ -1134,4 +1134,44 @@ try{var g=gI(),d=cI();CKO.forEach(function(k){if(d.cl[k])CS[k].it.forEach(functi
 if(!GP.some(function(x){return x[0]=='g127'}))GP.push(['g127','badge',BDCH(21),'Ryan',0,BDCH(21)]);
 try{var g=gI();if(!g.own.g127)g.own.g127=Date.now();if(!S.bdd){S.bdd=1;if(!S.bd)S.bd=BDCH(21);sv()}}catch(e){}
 })();
+
+/* ===== Glisser de gauche à droite pour revenir en arrière ===== */
+(function(){
+var st=null,EDGE=28;
+function top(){var a=document.querySelectorAll('.sheet');return a.length?a[a.length-1]:null}
+function scrolled(el,sh){while(el&&el!==sh&&el.nodeType==1){if(el.scrollLeft>0&&el.scrollWidth>el.clientWidth)return true;el=el.parentNode}return false}
+document.addEventListener('touchstart',function(e){
+ st=null;if(e.touches.length!=1)return;var sh=top();if(!sh)return;
+ var t=e.touches[0],inBar=!!(e.target.closest&&e.target.closest('.bar'));
+ if(!(t.clientX<=EDGE||inBar))return;
+ if(scrolled(e.target,sh))return;
+ if(!sh.querySelector('.bar button'))return;
+ st={sh:sh,x:t.clientX,y:t.clientY,t:Date.now(),dx:0,on:false};
+},{passive:true});
+document.addEventListener('touchmove',function(e){
+ if(!st)return;var t=e.touches[0],dx=t.clientX-st.x,dy=t.clientY-st.y;
+ if(!st.on){
+  if(Math.abs(dy)>12&&Math.abs(dy)>Math.abs(dx)){st=null;return}
+  if(dx>10&&dx>Math.abs(dy)*1.2){st.on=true;st.sh.style.transition='none';st.sh.style.willChange='transform';st.sh.style.boxShadow='-12px 0 28px #000a'}
+  else return;
+ }
+ st.dx=Math.max(0,dx);st.sh.style.transform='translateX('+st.dx+'px)';
+ if(e.cancelable)e.preventDefault();
+},{passive:false});
+function end(){
+ if(!st)return;var s=st;st=null;if(!s.on)return;
+ var w=window.innerWidth,v=s.dx/Math.max(1,Date.now()-s.t),sh=s.sh;
+ sh.style.transition='transform .18s ease-out';
+ if(s.dx>w*.33||v>.6){
+  sh.style.transform='translateX('+w+'px)';
+  setTimeout(function(){var b=sh.querySelector('.bar button');if(b&&document.body.contains(sh))b.click();if(document.body.contains(sh))sh.remove()},180);
+ }else{
+  sh.style.transform='translateX(0)';
+  setTimeout(function(){sh.style.transition='';sh.style.transform='';sh.style.boxShadow='';sh.style.willChange=''},200);
+ }
+}
+document.addEventListener('touchend',end,{passive:true});
+document.addEventListener('touchcancel',end,{passive:true});
+})();
+
 
