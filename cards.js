@@ -205,8 +205,17 @@ if(S.ses.length){const ix=S.ses.findIndex(s=>s.name==(l?l.name:'')),n=S.ses[(ix+
 if(dd>=3)o+=`<div class="m" style="font-size:14px;margin:-4px 0 10px">${dd} jours sans séance. Un petit retour en douceur ?</div>`;
 o+='<!--WK-->';
 return o}
+function hRow(h){var v=Math.round(vol(h.exos)).toLocaleString('fr-FR'),
+ ex=h.exos.map(function(e){var c=LIB[e.i].c,ds=e.sets.filter(function(x){return x.d}),bs=c?null:ds.reduce(function(m,x){return (+x.kg||0)>(m?+m.kg||0:-1)?x:m},null),
+  r=c?ds.reduce(function(a,x){return a+(+x.min||0)},0)+' min':ds.length+' série'+(ds.length>1?'s':'')+(bs?' · '+(bs.kg||0)+' kg × '+(bs.reps||0):''),
+  w=e.warm?'Échauffement · '+esc(e.warm):((e.ws&&e.ws.length)?'Échauffement · '+e.ws.map(function(z){return (z.kg||0)+' × '+(z.reps||0)}).join(' · '):'');
+  return '<div style="padding:8px 0;border-top:1px solid #222c3a"><div style="display:flex;justify-content:space-between;gap:8px;font-size:14px"><b style="font-weight:500">'+esc(LIB[e.i].n)+'</b><span class="m" style="text-align:right;flex:none;font-size:13px">'+r+'</span></div>'
+  +(w?'<div class="m" style="font-size:12px;margin-top:4px">'+w+'</div>':'')
+  +(e.note?'<div style="font-size:12px;margin-top:5px;padding:6px 8px;border-left:3px solid var(--r);background:var(--c2);border-radius:0 6px 6px 0">'+esc(e.note)+'</div>':'')+'</div>'}).join('');
+ return '<details class="card hrow" style="padding:12px 14px"><summary style="cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:8px"><div><h3 style="margin:0">'+esc(h.name)+'</h3><small class="m">'+fd(h.t0)+'</small></div><span class="m hch" style="font-size:18px;transition:transform .2s">›</span></summary><div class="m" style="font-size:12px;padding:8px 0 2px">'+Math.round(h.dur/60)+' min · '+h.exos.length+' exo'+(h.exos.length>1?'s':'')+' · '+v+' kg</div>'+ex+'<button class="btn" style="margin:10px 0 0" onclick="hDet(\''+h.id+'\')">Voir le détail complet</button></details>'}
+(function(){var st=document.createElement('style');st.textContent='details.hrow[open] .hch{transform:rotate(90deg)}';document.head.appendChild(st)})();
 function pHome(){let o=dash()+'<h3 style="margin:18px 0 8px">Dernières séances</h3>';if(!S.hist.length)o+='<div class="card m">Aucune séance terminée pour l’instant. Va dans « Entraînement » pour en lancer une 💪</div>';
-var L=[...S.hist].reverse();(hAll?L:L.slice(0,5)).forEach(h=>o+=`<div class="card" onclick="hDet('${h.id}')"><div style="display:flex;justify-content:space-between"><h3>${esc(h.name)}</h3><span class="m">›</span></div><small>${fd(h.t0)}</small><div class="two" style="margin-top:8px"><span class="chip">${Math.round(h.dur/60)} min</span><span class="chip">${Math.round(vol(h.exos)).toLocaleString('fr-FR')} kg</span><span class="chip">${nsets(h.exos)} séries</span></div></div>`);
+var L=[...S.hist].reverse();(hAll?L:L.slice(0,5)).forEach(h=>o+=hRow(h));
 if(L.length>5)o+=`<button class="btn" onclick="hAll=${hAll?0:1};R()">${hAll?'Réduire':'Tout voir ('+L.length+')'}</button>`;return o}
 function wvTap(i){const e=$('#wvI');if(e)e.textContent=WVD[i]}
 function rkPage(){const r=rk(),ci=RKS.findIndex(x=>x[0]==r.d.n);return rankCard(r)+`<details class="card"><summary style="cursor:pointer;font-weight:700">Tous les rangs</summary><div style="${PRSL}">${RKS.map((x,i)=>`<div style="flex:none;width:92px;scroll-snap-align:start;text-align:center;padding:10px 0;border-radius:10px;background:#0e141b;border:1px solid ${i==ci?x[3]:'#2a303b'}"><div style="font-size:46px;line-height:1.1;${i>ci?'filter:grayscale(1) brightness(.8);opacity:.55':''}">${rkSvg(i)}</div><b style="display:block;margin-top:4px;font-size:13px;color:${x[3]}">${x[0]}</b><small style="display:block;margin-top:2px;color:${i<ci?'#22c55e':i==ci?'#fff':'var(--m)'}">${i<ci?'✓ franchi':i==ci?'← toi':'à venir'}</small></div>`).join('')}</div></details>`}
@@ -1481,4 +1490,87 @@ html.lt span[onclick*="HQ["]{background:#dbe4f2!important;color:#33445f!importan
  try{applyTh()}catch(e){}
 })();
 (function(){var c0=chars;chars=function(){var c=c0(),a=S.p&&S.p.w&&S.p.w.length?+S.p.w[S.p.w.length-1].w:0;if(a>0){var t=Object.values(S.pr||{}).map(function(x){return x.e}).sort(function(x,y){return y-x}).slice(0,5).reduce(function(x,y){return x+y},0)/5;c[0][1]=Math.min(100,Math.round(t/a/2*100))}return c}})();
+
+var CNB=null,CNW={},CNS=null,CNRL={p:'Primaire',s:'Secondaire',t:'Tertiaire'},CNO={p:0,s:1,t:2};
+function cnBlocs(){return blD().b.slice().sort(function(a,b){return a.wk-b.wk})}
+function cnSel(){var L=cnBlocs();if(!L.length)return null;var b=CNB&&blB(CNB);if(b)return b;var A=blAct();b=A?A.b:L[L.length-1];CNB=b.id;return b}
+function cnWk(b){var k=CNW[b.id];if(k===undefined){var c=blK(b);k=c>=0?c:0}return Math.max(0,Math.min(b.n-1,k))}
+function cnSync(b){var P=b.x.find(function(x){return pgRo(x)=='p'});
+ b.x.forEach(function(x){if(!(x.pc>0)||pgRo(x)=='p')return;
+  for(var k=0;k<b.n;k++){if(!x.w[k])continue;var m=P&&P.w[k]?nIn(P.w[k].rm):0;x.w[k].kf=m>0?fkg(rndK(m*x.pc/100,stp())):''}})}
+function cnChip(on,l,f){return '<button onclick="'+f+'" style="flex:0 0 auto;min-width:56px;padding:11px 12px;border-radius:8px;border:2px solid '+(on?'var(--r)':'#2a303b')+';background:var(--c2);color:'+(on?'var(--r)':'var(--t)')+';font-weight:700;font-size:14px;margin:0">'+l+'</button>'}
+function cnB(id){CNB=id;cnRef()}
+function cnK(k){var b=cnSel();if(b){CNW[b.id]=k;cnRef()}}
+function cnOpen(){var e=$('#cn');if(e)e.remove();var s=sheet('Carnet',cnBody());s.id='cn'}
+function cnRef(){var e=$('#cn');if(!e)return;var sc=e.querySelector('.sc'),y=sc.scrollTop;sc.innerHTML=cnBody();sc.scrollTop=y}
+function cnBody(){var L=cnBlocs();
+ if(!L.length)return '<div class="card" style="text-align:center"><b style="font-size:18px">Carnet</b><br><small class="m">Règle ton bloc une seule fois : tes séances se rangent ensuite toutes seules, semaine par semaine.</small></div><div class="card m" style="text-align:center">Aucun bloc réglé.</div><button class="btn r" onclick="cnSetup()">Régler le Bloc 1</button><button class="btn" onclick="nbOpen()">Notes et tableaux</button>';
+ var b=cnSel(),k=cnWk(b),k0=blK(b),q="'"+b.id+"'",o='<div style="display:flex;gap:6px;overflow-x:auto;margin:0 -14px 8px;padding:2px 14px 4px">';
+ L.forEach(function(z){o+=cnChip(z.id==b.id,esc(z.name),'cnB(\''+z.id+'\')')});
+ o+=cnChip(false,'+','cnSetup()')+'</div><div style="display:flex;gap:6px;overflow-x:auto;margin:0 -14px 10px;padding:2px 14px 4px">';
+ for(var w=0;w<b.n;w++)o+=cnChip(w==k,'S'+(w+1)+(w==k0?' ●':''),'cnK('+w+')');
+ o+='</div><div class="m" style="margin:0 2px 8px;font-size:13px">'+esc(b.name)+' · Semaine '+(k+1)+' · '+nbSD(pgAdd(b.wk,7*k))+' – '+nbSD(pgAdd(b.wk,7*k+6))+(k==k0?' · en cours':'')+'</div>';
+ var xs=b.x.map(function(x,xi){return {x:x,xi:xi}}).sort(function(a,c){return CNO[pgRo(a.x)]-CNO[pgRo(c.x)]||a.xi-c.xi});
+ if(!xs.length)o+='<div class="card m" style="text-align:center">Aucun exercice dans ce bloc.</div>';
+ xs.forEach(function(z){var x=z.x,ro=pgRo(x),p=x.w[k];if(!p)return;var R=x.r&&x.r[k]||[];
+  o+='<div class="card" onclick="blEd(\''+b.id+'\','+z.xi+','+k+')" style="cursor:pointer'+(R.length?'':';border-style:dashed')+'"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h3 style="margin:0">'+esc(LIB[x.i].n)+'</h3><span class="m" style="font-size:12px;white-space:nowrap">'+CNRL[ro]+'</span></div>'
+  +(ro=='p'&&nIn(p.rm)>0?'<small class="m">Max '+esc(String(p.rm))+' kg</small><br>':'')
+  +R.map(function(r){return '<small style="color:#7ee787">Fait : '+(ro=='p'?'top '+r.top+(r.bo&&r.bo!='—'?' · back-off '+r.bo:''):r.top)+'</small><br>'}).join('')
+  +'<small class="m">'+(R.length?'Prévu : ':'Pas encore fait · prévu : ')+pgSum(p,ro)+(x.pc>0?' · '+x.pc+' % du max primaire':'')+'</small></div>'});
+ o+=b.cn?'<button class="btn r" onclick="cnSetup('+q+')">Réglage du bloc</button><button class="btn" onclick="blView('+q+')">Semaine par semaine (avancé)</button>':'<button class="btn r" onclick="blView('+q+')">Réglages du bloc</button>';
+ return o+'<button class="btn" onclick="nbOpen()">Notes et tableaux</button>'}
+function cnSetup(id){var b=id?blB(id):null,e0=$('#cns');if(e0)e0.remove();
+ var L=cnBlocs(),La=L[L.length-1];
+ CNS={id:b?b.id:null,n:b?b.n:4,wk:b?b.wk:(La?wkey(pgAdd(blEnd(La),1)+43200000):wkey(Date.now())),name:b?b.name:'Bloc '+(L.length+1),p:{},s:{pc:90},t:{pc:80}};
+ var src=b||(La&&La.cn?La:null);
+ if(src)['p','s','t'].forEach(function(r){var x=src.x.find(function(z){return z.cn&&pgRo(z)==r});if(x){CNS[r].i=x.i;if(r=='p'){var wv=x.w[b?0:x.w.length-1];CNS.p.m=String((wv&&wv.rm)||'');CNS.p.m0=b?CNS.p.m:undefined}else CNS[r].pc=x.pc||CNS[r].pc}});
+ var s=sheet(b?'Réglage du bloc':'Nouveau bloc',cnSBody());s.id='cns'}
+function cnSBody(){var d=CNS,sl=function(r,l){var z=d[r],nm=z.i!==undefined?esc(LIB[z.i].n):'Choisir un exo';
+  return '<div class="card"><h3>'+l+'</h3><div onclick="cnPick(\''+r+'\')" style="display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--c2);border:2px solid #3a4150;border-radius:6px;padding:10px 12px;cursor:pointer;font-size:15px;margin-bottom:8px"><span style="min-width:0">'+nm+'</span><span class="m" style="font-size:12px;flex:0 0 auto">Changer</span></div>'
+  +'<div class="row"><span class="m" style="width:auto;flex:1">'+(r=='p'?'Max (kg)':'% du max primaire')+'</span><input inputmode="decimal" value="'+esc((r=='p'?z.m:z.pc)||'')+'" oninput="cnV(\''+r+'\',this.value)" style="width:90px"></div>'
+  +(r=='p'?'':'<div class="m" id="cnr'+r+'" style="margin-top:4px;font-size:13px"></div>')
+  +(r!='p'&&z.i!==undefined?'<button class="btn" style="padding:8px;font-size:13px;margin:8px 0 0" onclick="cnClr(\''+r+'\')">Retirer cet exercice</button>':'')+'</div>'};
+ setTimeout(cnRes,0);
+ return '<div class="card" style="text-align:center"><b>Réglage du bloc</b><br><small class="m">Primaire : ton exo principal et ton max. Secondaire et tertiaire : un pourcentage de ce max, fixe pour tout le bloc.</small></div>'
+  +sl('p','Primaire')+sl('s','Secondaire')+sl('t','Tertiaire')
+  +'<div class="card"><h3>Bloc</h3><input value="'+esc(d.name)+'" maxlength="40" oninput="CNS.name=this.value" style="font-weight:600"><div class="row"><span class="m" style="width:auto;flex:1">Début (lundi)</span><input type="date" value="'+blDt(d.wk)+'" onchange="cnDt(this.value)" style="width:150px"></div><div class="row"><span class="m" style="width:auto;flex:1">Nombre de semaines</span><select onchange="CNS.n=+this.value" style="'+PGIN+'">'+[1,2,3,4,5,6,7,8,9,10,11,12].map(function(v){return '<option value="'+v+'"'+(d.n==v?' selected':'')+'>'+v+'</option>'}).join('')+'</select></div></div>'
+  +'<button class="btn r" onclick="cnSave()">Enregistrer le bloc</button>'}
+function cnSRe(){var e=$('#cns');if(!e)return;var sc=e.querySelector('.sc'),y=sc.scrollTop;sc.innerHTML=cnSBody();sc.scrollTop=y}
+var CNL=['Développé couché compétition','Développé couché pause','Développé couché prise serrée','Spoto press','Pin press','Floor press','Squat compétition','Squat pause','Squat tempo','Squat barre haute','Front squat','Squat sur box','Soulevé de terre compétition','Soulevé de terre sumo','Soulevé de terre pause','Soulevé de terre déficit','Soulevé de terre depuis blocs','Soulevé de terre roumain'];
+function cnPick(r){var fl=CNL.map(function(n){return LIB.findIndex(function(L){return L.n==n})}).filter(function(i){return i>=0});lib(function(i){CNS[r].i=i;cnSRe()},fl)}
+function cnClr(r){delete CNS[r].i;cnSRe()}
+function cnV(r,v){if(r=='p')CNS.p.m=v;else CNS[r].pc=v;cnRes()}
+function cnDt(v){var t=new Date(v+'T12:00:00').getTime();if(!isNaN(t))CNS.wk=wkey(t)}
+function cnRes(){if(!CNS)return;['s','t'].forEach(function(r){var el=$('#cnr'+r);if(!el)return;var m=nIn(CNS.p.m),pc=nIn(CNS[r].pc);
+ el.innerHTML=m>0&&pc>0?'<b>'+fkg(rndK(m*pc/100,stp()))+' kg</b> = '+fkg(pc)+' % de '+fkg(m)+' kg':'Entre le max primaire et un pourcentage'})}
+function cnSave(){var d=CNS;if(!d)return;var m=nIn(d.p.m);
+ if(d.p.i===undefined){say('Choisis ton exercice primaire');return}
+ if(!(m>0)){say('Entre ton max primaire');return}
+ var ex=['p','s','t'].filter(function(r){return d[r].i!==undefined});
+ for(var a=0;a<ex.length;a++){if(ex.slice(a+1).some(function(r){return d[r].i==d[ex[a]].i})){say('Un même exercice ne peut avoir qu’un seul rôle');return}
+  if(ex[a]!='p'&&!(nIn(d[ex[a]].pc)>0)){say('Entre un pourcentage pour le '+CNRL[ex[a]].toLowerCase());return}}
+ var D=blD(),b=d.id?blB(d.id):null,n=d.n;
+ if(!b){b={id:uid(),name:(d.name||'Bloc').slice(0,40),wk:wkey(d.wk+43200000),n:n,x:[],cn:1};D.b.push(b)}
+ else{b.name=(d.name||'Bloc').slice(0,40);b.wk=wkey(d.wk+43200000);
+  if(n!=b.n){b.x.forEach(function(x){while(x.w.length<n)x.w.push(JSON.parse(JSON.stringify(x.w[x.w.length-1]||PGDEF)));x.w.length=n;if(x.r)x.r.length=Math.min(x.r.length,n)});b.n=n}}
+ b.cn=1;
+ b.x=b.x.filter(function(z){return !z.cn||ex.some(function(r){return d[r].i==z.i})});
+ var BASE={p:{rm:String(d.p.m)},s:{rm:'',ns:4,nr:6,tp:7,wu:0},t:{rm:'',ns:3,nr:8,tp:7,wu:0}};
+ ex.forEach(function(r){var x=b.x.find(function(z){return z.i==d[r].i}),fresh=!x;
+  if(!x){x={i:d[r].i,ro:r,w:[],r:[],cn:1};for(var k=0;k<b.n;k++)x.w.push(Object.assign({},PGDEF,BASE[r]));b.x.push(x)}
+  x.ro=r;x.cn=1;
+  if(r=='p'){if(!fresh&&String(d.p.m)!==String(d.p.m0))x.w.forEach(function(p){p.rm=String(d.p.m)})}
+  else x.pc=nIn(d[r].pc)});
+ cnSync(b);sv();var e=$('#cns');if(e)e.remove();CNS=null;CNB=b.id;delete CNW[b.id];
+ if($('#cn'))cnRef();else cnOpen()}
+(function(){var t=pTrain;pTrain=function(){var h=t(),A=blAct(),n=blD().b.length,sub=A?A.b.name+' · semaine '+(A.k+1)+' / '+A.b.n:(n?n+' bloc'+(n>1?'s':''):'Règle ton premier bloc');
+ return h.replace('onclick="nbOpen()"','onclick="cnOpen()"').replace(/(<h3 style="margin:0">Carnet<\/h3><small class="m">)[^<]*(<\/small>)/,'$1'+esc(sub)+'$2')}})();
+(function(){var t=blRef;blRef=function(){t();cnRef()}})();
+(function(){var t=blU;blU=function(kk,v){t(kk,v);var C=blCur();if(C&&kk=='rm'&&pgRo(C.x)=='p'){cnSync(C.b);sv()}}})();
+(function(){var t=blCpPrev;blCpPrev=function(){t();var C=blCur();if(C){cnSync(C.b);sv()}}})();
+blCpNext=function(){var C=blCur();if(!C)return;ask('Remplacer les semaines suivantes par celle-ci ?',function(){for(var j=C.k+1;j<C.x.w.length;j++)C.x.w[j]=JSON.parse(JSON.stringify(C.p));cnSync(C.b);sv();say('Semaines suivantes mises à jour')})};
+function cnToast(m){var d=document.createElement('div');d.style.cssText='position:fixed;left:14px;right:14px;bottom:90px;z-index:60;background:var(--c2);border:2px solid var(--r);border-left-width:5px;border-radius:8px;padding:12px 14px;font-size:14px;text-align:center;color:var(--t)';d.textContent=m;document.body.appendChild(d);setTimeout(function(){d.remove()},3600)}
+blRec=function(h,t0){var A=blAct(t0);if(!A)return;var ch=[];
+ h.exos.forEach(function(r){var x=A.b.x.find(function(z){return z.i==r.i});if(!x||!pgOk(x.w[A.k],pgRo(x)))return;x.r=x.r||[];x.r[A.k]=x.r[A.k]||[];x.r[A.k].push(pgRes1(r,pgRo(x)));ch.push(CNRL[pgRo(x)])});
+ if(ch.length){sv();setTimeout(function(){cnToast('Ajouté au carnet : '+A.b.name+' · S'+(A.k+1)+' · '+ch.join(', '));cnRef()},500)}};
 
