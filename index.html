@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><title>Ascend</title><link rel="apple-touch-icon" href="icon.png"><link rel="icon" type="image/png" href="icon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,800&display=swap" rel="stylesheet">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Ascend">
 <style>
@@ -52,6 +52,11 @@ input,textarea{border:2px solid #3a4150;border-radius:6px;background:#0d0d16}inp
 .fr-divine{animation:dvn 1.4s infinite ease-in-out}@keyframes dvn{0%,100%{box-shadow:0 0 0 3px #fde047,0 0 14px 2px #fde047}50%{box-shadow:0 0 0 3px #fff,0 0 30px 10px #fde047}}
 .swr{position:relative;margin-bottom:12px}.swr .card{margin-bottom:0;position:relative;transition:transform .2s;touch-action:pan-y}.swd{position:absolute;right:0;top:0;bottom:0;width:96px;background:#e5383b;color:#fff;border-radius:6px 18px 6px 18px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;cursor:pointer}
 .xc{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;transition:transform .18s}.xc input{-webkit-user-select:text;user-select:text}.xc.dg{transition:none;z-index:5;position:relative;box-shadow:0 10px 30px #000a,0 0 0 2px #f5c542;opacity:.96}.ssb{border:1px solid #f5c54280;color:#f5c542;background:#f5c54214;border-radius:10px;padding:6px 10px;font-size:13px;font-weight:700;margin-top:8px;width:100%}.ssb.on{background:#f5c542;color:#1a1300}.ssg{border-left:4px solid #f5c542!important}.ssl{font-size:12px;color:#f5c542;font-weight:800;margin-top:2px}
+html,body,button,a,label,input,select,.card,.sheet{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+html,body{overscroll-behavior:none;-webkit-text-size-adjust:100%}
+body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+input,textarea{-webkit-user-select:text;user-select:text}
+img{-webkit-user-drag:none;-webkit-touch-callout:none}
 </style></head><body>
 <div id="main"></div>
 <div class="tabs"><button onclick="T('home')" id="t-home"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/></svg></i>Accueil</button><button onclick="T('train')" id="t-train"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7v10M3 10v4M18 7v10M21 10v4M6 12h12"/></svg></i>Entraînement</button><button onclick="T('quest')" id="t-quest"><i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></i>Quêtes</button><button onclick="T('shop')" id="t-shop"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 6-8 12L4 9zM4 9h16"/></svg></i>Boutique</button><button onclick="T('prof')" id="t-prof"><i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></i>Profil</button></div>
@@ -304,7 +309,8 @@ function close(except){document.querySelectorAll('.swr .card').forEach(c=>{if(c!
 document.addEventListener('touchstart',e=>{const c=e.target.closest('.swr .card');close(c);if(!c){el=null;return}el=c;const t=e.touches[0];x0=t.clientX;y0=t.clientY;base=c.style.transform?-W:0;dx=base;lock=0;c.style.transition='none'},{passive:true});
 document.addEventListener('touchmove',e=>{if(!el)return;const t=e.touches[0],mx=t.clientX-x0,my=t.clientY-y0;if(!lock){if(Math.abs(mx)>8&&Math.abs(mx)>Math.abs(my))lock=1;else if(Math.abs(my)>8)lock=2}if(lock!==1)return;let v=Math.max(-W-20,Math.min(0,base+mx));el.style.transform='translateX('+v+'px)';dx=v},{passive:true});
 document.addEventListener('touchend',()=>{if(!el)return;el.style.transition='';if(lock===1)el.style.transform=dx<-W/2?'translateX(-'+W+'px)':'';el=null;lock=0});
-})()</script><script>
+})()</script><script>(function(){['gesturestart','gesturechange','gestureend'].forEach(function(g){document.addEventListener(g,function(e){e.preventDefault()})});document.addEventListener('touchmove',function(e){if(e.touches.length>1&&e.cancelable)e.preventDefault()},{passive:false});document.addEventListener('dblclick',function(e){e.preventDefault()},{passive:false})})();</script>
+<script>
 function ssMem(a,x){const g=a[x]&&a[x].g;if(!g)return[x];let s=x,e=x;while(s>0&&a[s-1].g==g)s--;while(e<a.length-1&&a[e+1].g==g)e++;const r=[];for(let k=s;k<=e;k++)r.push(k);return r}
 function ssFix(a){const ids={};a.forEach((e,k)=>{if(e.g)(ids[e.g]=ids[e.g]||[]).push(k)});let cut=0;Object.keys(ids).forEach(g=>{const m=ids[g],ok=m.length>=2&&m.length<=3&&m[m.length-1]-m[0]==m.length-1;if(!ok){m.forEach(k=>delete a[k].g);if(m.length>=2)cut=1}});return cut}
 function ssTag(a,x){const m=ssMem(a,x);return m.length>1?'🔗 Superset '+(m.indexOf(x)+1)+'/'+m.length:''}
