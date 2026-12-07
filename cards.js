@@ -1,4 +1,3 @@
-/* ===== CARTES : données + dessin ===== */
 var CU=0;
 var CK={bos:['👹','Boss'],civ:['🏙️','Civils'],arm:['🎖️','Armée'],nin:['🥷','Ninjas'],mon:['🧘','Moines'],kns:['🛡️','Chevaliers'],mys:['🔮','Mystiques'],ath:['🏅','Athlètes']},CKO=['bos','civ','arm','nin','mon','kns','mys','ath'],CRC=['#9ca3af','#3b82f6','#a855f7','#f5c542','#f97316'],CRN=['Commun','Rare','Épique','Légendaire','Boss'];
 var BCOL=['#a8a29e','#f97316','#dc2626','#0ea5e9','#94a3b8','#b45309','#d97706','#6b7280','#7dd3fc','#38bdf8','#84cc16','#16a34a','#0284c7','#a78bfa','#64748b','#ef4444'];
@@ -88,12 +87,6 @@ if(o.mo)f+=`<path d="M86 108 Q93 104 100 108 Q107 104 114 108 Q107 112 100 109 Q
 if(o.soot)f+=`<path d="M84 112 q4 -3 8 0M110 90 q6 2 8 8" stroke="#0006" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="114" cy="108" r="3" fill="#0004"/>`;
 if(o.glow)f+=cSp(60,68,8,o.glow,.9)+cSp(142,64,6,o.glow,.8);
 return b+t+p+h+f}
-function cBossArt(c,u,gold){const col=gold?'#fbbf24':c.col;let s=`<defs><radialGradient id="${u}b" cx=".5" cy=".5" r=".6"><stop offset="0" stop-color="${col}" stop-opacity=".95"/><stop offset=".55" stop-color="${col}" stop-opacity=".3"/><stop offset="1" stop-color="#05050a"/></radialGradient></defs><rect x="10" y="10" width="180" height="186" fill="#06060c"/><rect x="10" y="10" width="180" height="186" fill="url(#${u}b)"/>`;for(let i=0;i<14;i++){const a=i/14*Math.PI*2,b=a+.12;s+=`<path d="M100 104 L${(100+Math.cos(a)*190).toFixed(0)} ${(104+Math.sin(a)*190).toFixed(0)} L${(100+Math.cos(b)*190).toFixed(0)} ${(104+Math.sin(b)*190).toFixed(0)}Z" fill="${gold?'#fff7c2':col}" opacity="${gold?.18:.14}"/>`}
-s+=`<path d="M10 150 L40 132 L70 156 L96 128 L130 154 L158 130 L190 150 L190 196 L10 196Z" fill="#0b0b12" opacity=".75"/><ellipse cx="100" cy="176" rx="64" ry="12" fill="#000" opacity=".55"/><path d="M60 186 L82 170 L74 160M140 188 L120 172 L128 162M100 190 L100 176" stroke="${col}" stroke-width="2" fill="none" opacity=".8"/>`;
-s+=`<text x="100" y="156" font-size="104" text-anchor="middle">${c.e}</text>`;
-for(let i=0;i<12;i++)s+=`<circle cx="${14+(i*47)%172}" cy="${40+(i*61)%146}" r="${i%3?1.4:2.2}" fill="${gold?'#fde047':'#fb923c'}" opacity=".85"/>`;
-if(gold)s+=`<circle cx="100" cy="104" r="70" fill="none" stroke="#fde047" stroke-width="2.5" opacity=".7"/>`+cSp(36,50,9,'#fff7c2')+cSp(166,60,7,'#fff7c2')+cSp(150,150,8,'#fde047')+cSp(44,150,6,'#fde047');
-return s}
 function cSvg(id,o){o=o||{};const c=cGet(id),u='k'+(++CU),lv=o.lv||1,bs=c.k=='bos',gold=!!o.gold,rc=bs?(gold?'#fbbf24':c.col):CRC[c.r],lock=!!o.lock,nm=lock?'???':c.n+(gold?' ★ Rage':''),fs=nm.length>20?9.5:nm.length>16?11:nm.length>12?12.5:14.5;
 var s=`<svg viewBox="0 0 200 280" xmlns="http://www.w3.org/2000/svg" style="width:100%;display:block"><defs><clipPath id="${u}c"><rect x="10" y="10" width="180" height="186" rx="8"/></clipPath><linearGradient id="${u}w" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".45"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><rect x="2" y="2" width="196" height="276" rx="14" fill="#10131a" stroke="${rc}" stroke-width="4"/>`;
 if(c.r>=2||bs)s+=`<rect x="7" y="7" width="186" height="266" rx="11" fill="none" stroke="${rc}" stroke-opacity=".55" stroke-width="1.2"/>`;
@@ -109,7 +102,6 @@ s+=`<path d="M5 188 H195 L188 205 L195 222 H5 L12 205Z" fill="#0b0e14" stroke="$
 var F=lock?0:bs?c.f:c.f,En=lock?0:c.en;[['FOR',F,'#ef4444',231],['END',En,'#22c55e',245]].forEach(x=>{s+=`<text x="16" y="${x[3]+7}" font-size="9" fill="#9ca3af" font-weight="700">${x[0]}</text><rect x="42" y="${x[3]}" width="120" height="8" rx="4" fill="#232a36"/><rect x="42" y="${x[3]}" width="${12*x[1]}" height="8" rx="4" fill="${x[2]}"/><text x="184" y="${x[3]+7.5}" font-size="9.5" text-anchor="end" fill="#e5e7eb" font-weight="700">${lock?'?':x[1]}</text>`});
 s+=`<g font-size="15" text-anchor="middle">`+Array.from({length:(!bs&&typeof CAPS!='undefined'&&CAPS[c.r])||5},(_,i)=>i).map((i,_,a)=>`<text x="${100+(i-(a.length-1)/2)*21}" y="270" fill="${!lock&&i<lv?'#fbbf24':'#374151'}">★</text>`).join('')+`</g></svg>`;return s}
 
-/* ===== BOSS : nouvelle liste, du moins au plus terrifiant ===== */
 BX.length=0;[['🗿','Golem de fonte','Le Golem de fonte s’effondre en poussière… mais la fonte se refond. Il reviendra, reste sur tes gardes.'],['🧌','Troll des cavernes','Le Troll des cavernes s’écroule dans un grondement. Il reviendra, reste sur tes gardes.'],['🦇','Gargouille de pierre','La Gargouille de pierre se fige et s’effrite… mais la pierre se reforme. Elle reviendra, reste sur tes gardes.'],['💀','Chevalier squelette','Le Chevalier squelette tombe en morceaux… ses os se rassemblent déjà. Il reviendra, reste sur tes gardes.'],['🐂','Minotaure du labyrinthe','Le Minotaure du labyrinthe disparaît dans les couloirs. Il reviendra, reste sur tes gardes.'],['👹','Oni écarlate','L’Oni écarlate se dissout dans la fumée… Il reviendra, reste sur tes gardes.'],['🐺','Loup-garou lunaire','Le Loup-garou lunaire hurle une dernière fois à la lune. Il reviendra, reste sur tes gardes.'],['🐍','Hydre des marais','L’Hydre des marais sombre dans la vase… et deux têtes repoussent. Elle reviendra, reste sur tes gardes.'],['🦑','Kraken des abysses','Le Kraken des abysses replonge dans l’océan. Il reviendra, reste sur tes gardes.'],['🌋','Démon des cendres','Le Démon des cendres s’éteint, mais ses braises restent chaudes. Il reviendra, reste sur tes gardes.'],['🐉','Dragon des cimes','Le Dragon des cimes s’envole, blessé. Il reviendra, reste sur tes gardes.'],['☠️','Liche, le roi mort','La Liche se disloque dans un souffle glacé. Elle reviendra, reste sur tes gardes.'],['🤖','Titan d’acier','Le Titan d’acier s’éteint… mais ses pièces se réassemblent. Il reviendra, reste sur tes gardes.'],['⚰️','La Faucheuse','La Faucheuse s’évanouit dans la brume. Elle reviendra, reste sur tes gardes.'],['🌌','Dévoreur d’étoiles','Le Dévoreur d’étoiles se replie dans le vide. Il reviendra, reste sur tes gardes.'],['🐲','Empereur des flammes','L’Empereur des flammes s’éteint, mais ses braises restent chaudes… Il reviendra, reste sur tes gardes.']].forEach(x=>BX.push(x));
 BCOL.length=0;['#a8a29e','#84cc16','#93c5fd','#2dd4bf','#fbbf24','#dc2626','#e0f2fe','#bef264','#38bdf8','#fb923c','#f59e0b','#34d399','#22d3ee','#94a3b8','#c084fc','#ff6b00'].forEach(x=>BCOL.push(x));
 var BSC=[['#292524','#57534e'],['#1c2b1c','#3f5a3a'],['#0f172a','#475569'],['#0b1620','#134e4a'],['#3b1d0a','#92400e'],['#450a0a','#b91c1c'],['#020617','#1e3a8a'],['#052e16','#166534'],['#020617','#1e1b4b'],['#0c0a09','#7c2d12'],['#1c0a02','#9a3412'],['#020617','#312e81'],['#0b1220','#334155'],['#000','#1f2937'],['#000','#3b0764'],['#000','#7f1d1d']];
@@ -140,10 +132,8 @@ var m=4+Math.round(T*14);for(let k=0;k<m;k++)s+=`<circle cx="${14+(k*47)%172}" c
 s+=`<rect x="10" y="10" width="180" height="186" fill="url(#${u}v)"/>`;
 if(gold)s+=`<circle cx="100" cy="104" r="72" fill="none" stroke="#fde047" stroke-width="2.5" opacity=".7"/>`+cSp(36,50,9,'#fff7c2')+cSp(166,60,7,'#fff7c2')+cSp(150,150,8,'#fde047')+cSp(44,150,6,'#fde047');
 return s}
-function cBossPortrait(n,sz){const i=n%BX.length,u='p'+(++CU),gd=n>=BX.length;return `<svg viewBox="10 10 180 186" style="width:${sz}px;height:${sz*186/180}px;border-radius:10px;display:block"><defs><clipPath id="${u}c"><rect x="10" y="10" width="180" height="186"/></clipPath></defs><g clip-path="url(#${u}c)">${cBossArt(cGet('b'+i),u,gd)}</g></svg>`}
 
 function bi(k){if(k=='shard')return curImg('shard')+' ';var P={gacha:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M8 7.5a5 5 0 013-1.5"/>',cons:'<path d="M13 3L5 14h6l-1 7 8-11h-6z"/>',perso:'<path d="M12 3a9 9 0 100 18c1.5 0 2-1 2-2s-.5-1.6-.5-2.4.8-1.6 2.3-1.6H18a3 3 0 003-3c0-5-4-9-9-9z"/><circle cx="8" cy="11" r="1"/><circle cx="12" cy="7.5" r="1"/><circle cx="16" cy="10" r="1"/>',ticket:'<path d="M4 8a2 2 0 012-2h12a2 2 0 012 2v2a2 2 0 000 4v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2a2 2 0 000-4z"/><path d="M14 6v12" stroke-dasharray="2 2"/>',shard:'<path d="M12 3c1 5 3 7 8 9-5 2-7 4-8 9-1-5-3-7-8-9 5-2 7-4 8-9z"/>'};return '<svg viewBox="0 0 24 24" aria-hidden="true" style="width:1.1em;height:1.1em;vertical-align:-.17em;margin-right:5px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round">'+P[k]+'</svg>'}
-/* ===== CARTES : logique, album, gacha, profil ===== */
 var cT='bos',CSM=[],pT='me';
 function cI(){S.cd=S.cd||{};const d=S.cd;d.own=d.own||{};d.bk=d.bk||{};d.cl=d.cl||{};d.bs=d.bs||0;return d}
 var cOwn=id=>id[0]=='b'?!!cI().bk[+id.slice(1)]:!!cI().own[id];
@@ -200,7 +190,6 @@ function gBuy(n){const g=gI(),it=GP.find(x=>x[0]=='g'+n),c=GEX[it[4]];if(g.sh<c)
 function gShard(){const g=gI();let o=`<div class='card' style='text-align:center'>${bi('shard')}${g.sh} fragments</div>`;for(let r=0;r<4;r++){const L=GP.filter(i=>i[4]==r&&i[1]=='badge'&&!g.own[i[0]]&&!(window.XCL&&XCL.indexOf(i[0])>=0));if(!L.length)continue;o+=`<h3 style='margin-top:12px;color:var(--mut,#9ca3af)'>Badges · ${GEX[r]} ✨</h3>`+(L.length?`<div style='display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:14px;margin:0 -14px;padding:2px 14px 10px;-webkit-overflow-scrolling:touch;align-items:stretch'>${L.map(i=>`<div style='display:flex;flex-direction:column;flex:0 0 150px;scroll-snap-align:start'><div style='flex:1;display:flex;flex-direction:column'>${gCard(i).replace(/<small style='color:[^']*'>[^<]*<\/small><br><small class='m'>Badge<\/small><br>/,'').replace("<div class='card' style='margin:0;","<div class='card' style='flex:1;display:flex;flex-direction:column;justify-content:flex-start;margin:0;")}</div><button class='btn r' style='padding:8px;font-size:15px;margin-bottom:0' onclick='gBuy(${i[0].slice(1)})'>${GEX[r]} ✨</button></div>`).join('')}</div>`:'<small>Tout est débloqué ✔</small>')}sheet('Fragments',o)}
 
 function prImg(n,z,x){n=Math.max(0,Math.min(10,n|0));return `<img src="prestige/p${n<10?'0'+n:n}.webp" width="${z}" height="${z}" alt="" style="display:block;flex:none;object-fit:contain;${x||''}" onerror="this.style.visibility='hidden'">`}
-/* ===== INTERFACE : onglet Héros, accueil allégé, style ===== */
 (function(){const st=document.createElement('style');st.textContent=`summary::-webkit-details-marker{display:none}body,.sheet{background-image:none!important;background-color:var(--tbg,#0e1116)!important}h2,h3,.tabs button,.btn,summary,.stats b{font-family:-apple-system,system-ui,Helvetica,Arial,sans-serif!important;letter-spacing:0!important;text-transform:none!important;font-weight:700!important}.tabs button{font-size:10.5px;padding-left:0;padding-right:0}.tabs i{font-size:21px}h1{font-size:28px}.btn{font-size:15px;border:0;border-radius:12px;box-shadow:none!important;transform:none!important}.btn:active{opacity:.85}.card{background:var(--tc,#161b24);border:1px solid var(--tcb,#232a36);border-radius:16px;box-shadow:none}html .tabs{border-top:2px solid var(--ol,#3a4150)}html .bar{border-bottom:2px solid var(--ol,#3a4150)}input:focus,textarea:focus{border-color:var(--ol,#6b7585)}.pb{border:0;height:10px;border-radius:6px;background:#262c37}.pb div{background:var(--g);border-radius:6px}h1{text-shadow:none}`;document.head.appendChild(st);
 if(!document.getElementById('t-hero')){const b=document.createElement('button');b.id='t-hero';b.setAttribute('onclick',"T('hero')");b.innerHTML='<i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4l-10 10M20 4h-5M20 4v5M8 16l-4 4M6 14l4 4"/></svg></i>Héros';const p=document.getElementById('t-shop')||document.getElementById('t-prof');if(p)p.parentNode.insertBefore(b,p)}})();
 var _R0=R;R=function(){rkSync();fpSync();if(tab!='hero'){_R0();const h=$('#t-hero');if(h)h.classList.remove('on');return}['home','train','quest','shop','prof','hero'].forEach(k=>{const e=$('#t-'+k);if(e)e.classList.toggle('on',k=='hero')});$('#main').innerHTML=pHeroTab()};
@@ -220,13 +209,6 @@ var L=[...S.hist].reverse();(hAll?L:L.slice(0,5)).forEach(h=>o+=`<div class="car
 if(L.length>5)o+=`<button class="btn" onclick="hAll=${hAll?0:1};R()">${hAll?'Réduire':'Tout voir ('+L.length+')'}</button>`;return o}
 function wvTap(i){const e=$('#wvI');if(e)e.textContent=WVD[i]}
 function rkPage(){const r=rk(),ci=RKS.findIndex(x=>x[0]==r.d.n);return rankCard(r)+`<details class="card"><summary style="cursor:pointer;font-weight:700">Tous les rangs</summary><div style="${PRSL}">${RKS.map((x,i)=>`<div style="flex:none;width:92px;scroll-snap-align:start;text-align:center;padding:10px 0;border-radius:10px;background:#0e141b;border:1px solid ${i==ci?x[3]:'#2a303b'}"><div style="font-size:46px;line-height:1.1;${i>ci?'filter:grayscale(1) brightness(.8);opacity:.55':''}">${rkSvg(i)}</div><b style="display:block;margin-top:4px;font-size:13px;color:${x[3]}">${x[0]}</b><small style="display:block;margin-top:2px;color:${i<ci?'#22c55e':i==ci?'#fff':'var(--m)'}">${i<ci?'✔ franchi':i==ci?'← toi':'à venir'}</small></div>`).join('')}</div></details>`}
-function heroStats(){const k=qInit(),H=S.hist.filter(h=>wkey(h.t0)==k);let o='';
-if((S.rec||[]).length)o+=`<div class="card"><h3>Records récents</h3>${[...S.rec].reverse().slice(0,3).map(x=>`<div class="row"><span style="width:auto;flex:1">${esc(LIB[x.i].n)}</span><b>${x.kg} kg × ${x.r}</b></div>`).join('')}</div>`;
-var ks=[];let kk=k;for(let i=0;i<6;i++){ks.unshift(kk);kk=prevW(kk)}const vs=ks.map(x=>S.hist.filter(h=>wkey(h.t0)==x).reduce((a,h)=>a+vol(h.exos),0)),mx=Math.max(...vs,1);
-var nsw=ks.map(x=>S.hist.filter(h=>wkey(h.t0)==x).length),wl=ks.map((x,i)=>i==5?'Cette semaine':'Semaine du '+new Date(x).toLocaleDateString('fr-FR',{day:'2-digit',month:'2-digit'})),fv=v=>Math.round(v).toLocaleString('fr-FR');window.WVD=vs.map((v,i)=>wl[i]+' : '+fv(v)+' kg · '+nsw[i]+' séance'+(nsw[i]>1?'s':''));
-o+=`<details class="card" ${dtO.vol?'open':''} ontoggle="dtO.vol=this.open"><summary class="dsum"><span>Volume par semaine</span><small>${fv(vs[5])} kg cette sem.</small></summary><svg viewBox="0 0 300 98" style="width:100%">${vs.map((v,i)=>`<g onclick="wvTap(${i})" style="cursor:pointer"><rect x="${i*50+2}" y="0" width="46" height="98" fill="transparent"/><rect x="${i*50+8}" y="${72-v/mx*58}" width="34" height="${Math.max(2,v/mx*58)}" rx="5" fill="${i==5?'#ef4444':'#3a4150'}"/><text x="${i*50+25}" y="${Math.max(9,72-v/mx*58-3)}" font-size="9" font-weight="700" fill="${i==5?'#ef4444':'#aab2c0'}" text-anchor="middle">${fv(v)}</text><text x="${i*50+25}" y="88" font-size="9" fill="#8b94a3" text-anchor="middle">${i==5?'Cette sem.':new Date(ks[i]).toLocaleDateString('fr-FR',{day:'2-digit',month:'2-digit'})}</text></g>`).join('')}</svg><div id="wvI" style="font-weight:700;margin-top:4px">${WVD[5]}</div><small>Touche une barre pour voir le détail d’une semaine (volume en kg).</small></details>`;
-if(H.length){const[c,sc]=cnt(H.flatMap(h=>h.exos));o+=`<div class="card"><h3>Muscles de la semaine</h3>${body(c,sc)}</div>`}
-return o+pStats().replace(/<h1>.*?<\/h1>/,'')}
 function pHeroTab(){const nv=`<div style='position:sticky;top:env(safe-area-inset-top,0px);z-index:4;background:#0e1116f2;padding:6px 0 8px;margin:-6px 0 8px'><div class='two'>${[['h','🧙','Statut'],['s','📊','Stats'],['n','🥤','Nutrition']].map(t=>`<button class='btn ${hT2==t[0]?'r':''}' style='margin:0;padding:8px 2px;font-size:14px' onclick='hGo2("${t[0]}")'>${t[2]}</button>`).join('')}</div></div>`;const b=hT2=='s'?heroStats():hT2=='n'?pNut():(pHero().replace('</h1>','</h1>'+rkPage()));return `<h1>Héros</h1>`+nv+b.replace(/<h1>.*?<\/h1>/,'')}
 (function(){const i=SHOP.findIndex(s=>s[0]=='t4');if(i>=0)SHOP.splice(i,1);[['t4','🟣','Magenta néon','Couleur de l’app',30,0,'theme','#d946ef'],['t5','🟢','Turquoise','Couleur de l’app',30,0,'theme','#14b8a6'],['t6','🟠','Corail','Couleur de l’app',30,0,'theme','#fb7185'],['t7','⚪','Blanc glacé','Thème rare : sobre et sportif',100,1,'theme','#e2e8f0'],['t8','🟩','Lime acide','Thème rare : énergie fluo',100,1,'theme','#a3e635'],['t9','⚫','Noir absolu','Thème rare : fond 100 % noir, accent gris acier',100,1,'theme','#9ca3af']].forEach(x=>SHOP.push(x));const st=document.createElement('style');st.textContent='.btn.r,.chip.p{color:var(--rt,#fff)!important}html.oled{--bg:#000;--c:#080808;--c2:#161616}html.oled body,html.oled .sheet{background-color:#000!important}html.oled .card{background:#080808;border-color:#1a1a1a}html.oled .tabs{background:#000;border-top-color:#1a1a1a}html.oled [style*="position:sticky"]{background:#000000f2!important}html.oled .stats{background:#080808}html.oled .bar{border-color:#1a1a1a}html.oled input,html.oled textarea,html.oled select{background:#141414!important}';document.head.appendChild(st)})();
 var _at=applyTh;applyTh=function(){if(S.th=='#c81e1e'){S.th='#9ca3af';sv()}_at();const n=parseInt((S.th||'#38e8ff').replace('#',''),16),L=.299*(n>>16)+.587*(n>>8&255)+.114*(n&255);document.documentElement.style.setProperty('--rt',L>150?'#0b0b12':'#fff');document.documentElement.classList.toggle('oled',S.th=='#9ca3af');document.documentElement.style.setProperty('--ol',(!S.th||S.th=='#ef4444')?'#3a4150':S.th)};
@@ -239,7 +221,6 @@ shT='gacha';var _T0=T;T=function(t){if(t=='shop'&&tab!='shop')shT='gacha';_T0(t)
 SHOP.forEach(function(s){if(s[4]>0)s[4]=s[4]*2});
 var _qi=qInit;qInit=function(){var o=S.q&&S.q.cur,g0=null;if(o&&o!==wkey(Date.now())&&S.q.rst&&S.q.rst>=o&&!S.hist.some(function(h){return wkey(h.t0)==o})){g0=S.q.gel;S.q.gel=0}var k=_qi();if(g0!==null)S.q.gel=g0;if(o&&o!==k){try{pmDecay(o,k)}catch(e){}try{var P=S.q.w[o]||{};if(QD.every(function(d){return P[d[0]+'_ok']})&&S.hist.filter(function(h){return wkey(h.t0)==o}).length>=3){S.q.tb=(S.q.tb||0)+1;S.q.pw=(S.q.pw||0)+1;sv();setTimeout(function(){toast('Semaine parfaite : +1 🗝️ (3 séances + 4 quêtes)')},700)}}catch(e){}}return k};
 
-/* ===== CADRES DE RANG + prestige ===== */
 (function(){var s=document.createElement('style');s.textContent=`.fr-rk0{box-shadow:0 0 0 3px #cd7f32,0 0 8px #cd7f3266}.fr-rk1{box-shadow:0 0 0 3px #c0c8d4,0 0 10px #c0c8d488}.fr-rk2{box-shadow:0 0 0 3px #f5c542,0 0 14px #f5c542aa}.fr-rk3{box-shadow:0 0 0 2px #0b1014,0 0 0 5px #5eead4,0 0 14px #5eead4aa}.fr-rk4{box-shadow:0 0 0 2px #0b1014,0 0 0 5px #60a5fa;animation:rkp 2.2s ease-in-out infinite}@keyframes rkp{50%{box-shadow:0 0 0 2px #0b1014,0 0 0 5px #93c5fd,0 0 18px #60a5fa}}.fr-rk5::before,.fr-rk6::before{content:'';position:absolute;inset:-5px;border-radius:50%;z-index:0;animation:spin 4s linear infinite}.fr-rk5::before{background:conic-gradient(#c084fc,#22d3ee,#f0abfc,#7c3aed,#c084fc)}.fr-rk6::before{inset:-6px;background:conic-gradient(#ef4444,#f59e0b,#fde047,#ef4444,#7f1d1d,#ef4444);animation-duration:2.2s}.fr-rk6{filter:drop-shadow(0 0 6px #ef4444aa)}.fr-pm::before{content:'';position:absolute;inset:-6px;border-radius:50%;z-index:0;background:conic-gradient(#fff,#fde68a,#f5c542,#fff,#a5f3fc,#fff);animation:spin 3s linear infinite}.fr-pm{filter:drop-shadow(0 0 8px #fde68a)}
 .tabs button{font-size:10px !important;letter-spacing:.02em !important;padding-left:0 !important;padding-right:0 !important}
 html.fx-aurora [style*="position:sticky"],html.fx-grad [style*="position:sticky"]{background:color-mix(in srgb,var(--tbg,#0e1116) 35%,transparent)!important}
@@ -255,7 +236,6 @@ function rkSync(){var t=rkTier(),pr=(S.q&&S.q.pr)||0;[5,10].forEach(function(n){
 var _av=avt;avt=function(f,z){return _av(f=='rk'?'rk'+rkTier():f,z)};
 rkSync();
 
-/* ===== CATALOGUE de tout ce qui se débloque ===== */
 function cDt(ts){return ts>1e11?new Date(ts).toLocaleDateString('fr-FR',{day:'2-digit',month:'2-digit'}):''}
 function cRow(ic,nm,how,ok,rw){return `<div style='display:flex;gap:10px;align-items:center;padding:8px 0;border-top:1px solid #2a303b'><span style='font-size:22px;width:28px;text-align:center;flex:none;${ok?'':'filter:grayscale(1);opacity:.55'}'>${ic}</span><div style='flex:1;min-width:0'><b style='font-size:14px'>${esc(nm)}</b><br><small class='m'>${how}${rw?` · <span style='color:#f5c542'>${rw}</span>`:''}</small></div><span style='flex:none;font-size:12px;${ok?'color:#22c55e':'color:#8b94a3'}'>${ok?'✔ '+(typeof ok=='number'?cDt(ok):''):ci('lock',14)}</span></div>`}
 function cSec(ic,title,rows,got,tot,intro){return `<details class='card' style='margin-bottom:10px'><summary style='cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center'><b>${ic} ${title}</b><small>${got}/${tot} ▾</small></summary>${intro?`<small class='m'>${intro}</small>`:''}${rows.join('')}</details>`}
@@ -284,7 +264,6 @@ function cCatB(){const Q=(qInit(),S.q),g=gI(),d=cI(),pr=Q.pr||0,sec=[];
 return `<div class='card' style='text-align:center'><b style='font-size:18px'>Catalogue</b><br><small class='m'>Tout ce que tu peux débloquer, et comment. ✔ = déjà à toi, cadenas = à débloquer.</small></div>`+sec.join('')}
 function cCat(){const e=$('#cat');if(e)e.remove();const s=sheet('Catalogue',cCatB());s.id='cat'}
 
-/* ===== CADEAU DU JOUR + DÉFI DU JOUR ===== */
 var DCH=[['🚶','Marche 15 minutes'],['💪','20 pompes dans la journée (en autant de séries que tu veux)'],['🧘','5 minutes d’étirements'],['🥤','Bois 1,5 L d’eau'],['😄','Félicite un pote pour sa séance'],
 ['🚶','Prends les escaliers plutôt que l’ascenseur'],['💪','30 secondes de gainage'],['🧘','2 minutes de mobilité des épaules'],['🥤','Un fruit ou des légumes à chaque repas'],['😄','Prends en photo ta séance ou ton repas du jour'],
 ['🚶','Marche 5 minutes après un repas'],['💪','15 squats'],['🧘','Étire le dos et les hanches avant de dormir'],['🥤','Une source de protéines à chaque repas'],['😄','Mets ta playlist de motivation pendant ta séance'],
@@ -298,13 +277,6 @@ function dyPay(){var y=dyI(),wk=wkey(Date.now());if(!dSes())return{r:0,b:0};var 
 function dPend(){var y=dyI(),wk=wkey(Date.now()),n=0;for(var i=0;i<7;i++){var d=new Date(wk);d.setDate(d.getDate()+i);var k=dKey(d);if(y.c[k]&&!y.p[k])n++}return n}
 function dGift(){var y=dyI(),k=dKey();if(y.g[k])return;y.g[k]=1;qInit();var r=2*bo();S.q.stars+=r;sv();toast('Cadeau du jour : +'+r+' ⭐');R()}
 function dDone(){var y=dyI(),k=dKey();if(y.c[k])return;y.c[k]=1;var x=dyPay();sv();toast(x.r||x.b?'Défi validé : +'+(x.r+x.b)+' ⭐'+(x.b?' (dont bonus 7/7)':''):'Défi validé. Tes ⭐ arrivent dès ta 1ère séance de la semaine.');R()}
-function dailyCard(){var y=dyI(),k=dKey(),c=DCH[dNum()%DCH.length],g=!!y.g[k],dn=!!y.c[k],wk=wkey(Date.now()),td=(new Date().getDay()+6)%7,L=['L','M','M','J','V','S','D'],n=0,cells='';
-for(var i=0;i<7;i++){var d=new Date(wk);d.setDate(d.getDate()+i);var ok=!!y.c[dKey(d)];if(ok)n++;cells+=`<div style="flex:1;text-align:center;padding:6px 0;border-radius:10px;background:${ok?'var(--r)':'var(--c2)'};${i==td?'outline:2px solid var(--m)':''}"><small style="color:${ok?'var(--rt,#fff)':'var(--m)'}">${L[i]}</small><br><span style="color:${ok?'var(--rt,#fff)':'inherit'}">${ok?'✓':'·'}</span></div>`}
-return `<div class="card"><div style="display:flex;justify-content:space-between;align-items:baseline"><h3>Aujourd’hui</h3><small>${n}/7 défis cette semaine</small></div>
-${g?`<div class="m" style="font-size:14px;margin:4px 0">Cadeau du jour récupéré ✔</div>`:`<button class="btn r" style="margin:6px 0;padding:12px" onclick="dGift()">Cadeau du jour · +${2*bo()} ⭐</button>`}
-${dn?'':`<div style="margin-top:6px"><small>Défi du jour</small><div style="font-size:16px;margin:2px 0 8px">${c[0]} <b>${esc(c[1])}</b></div></div>`}
-${dn?`<div class="m" style="font-size:14px;margin:4px 0 10px">Défi du jour validé ✔</div>`:`<button class="btn" style="margin:0 0 10px;padding:12px" onclick="dDone()">Je l’ai fait ! · +${3*bo()} ⭐${dSes()?'':' (dès ta 1ère séance)'}</button>`}${dPend()?`<div class="m" style="font-size:13px;margin:-4px 0 10px">⏳ ${dPend()} défi${dPend()>1?'s':''} en attente : +${dPend()*3*bo()} ⭐ dès ta 1ère séance de la semaine</div>`:''}
-<div class="two">${cells}</div><small class="m" style="display:block;margin-top:6px">7 défis sur 7 dans la semaine : +${10*bo()} ⭐ bonus. Les ⭐ du défi sont versées dès ta 1ère séance de la semaine. Un jour raté ne fait rien perdre.</small></div>`}
 function fpCard2(){var f=fpI();if(f.b)return '';var n=FPS.filter(function(s){return s[2]()}).length,k=FPS.findIndex(function(s){return !s[2]()}),st=FPS[k];return `<div class='card' style='border:2px solid #22c55e'><div style='display:flex;justify-content:space-between;align-items:baseline'><h3>${S.hist.length?'Premiers pas':'Bienvenue 👋'}</h3><small>${n}/${FPS.length}</small></div><div class='pb' style='margin:6px 0 8px'><div style='width:${n/FPS.length*100}%;background:#22c55e'></div></div><button class='btn r' style='margin:0;padding:13px' onclick="${st[3]}">${st[1]} · +10 ⭐</button><details style='margin-top:8px'><summary style='cursor:pointer;color:var(--m);font-size:13px'>Voir les ${FPS.length} étapes</summary>${FPS.map(function(s){return `<div class='m' style='padding:5px 2px;font-size:14px'>${s[2]()?'✔':'○'} ${s[1]}</div>`}).join('')}<small class='m' style='display:block;margin-top:4px'>Chaque étape rapporte 10 ⭐. Les 4 terminées : +1 🎟️ ticket de tirage offert.</small></details></div>`}
 function bossMini(){try{var k=qInit(),inf=bossInfo(k),n=inf.n,L=BX.length,i=n%L,rest=Math.max(0,inf.hp-inf.dmg),p=Math.max(0,Math.min(100,rest/inf.hp*100));return `<div class='card' onclick="T('hero')" style='display:flex;gap:12px;align-items:center;border-color:#ff1f3d;padding:10px'><div style='width:62px;flex:none'>${cBossPortrait(n,62)}</div><div style='flex:1;min-width:0'><small style='color:#ff7a8d;font-weight:800;letter-spacing:1px'>BOSS N°${n+1}${n>=L?' · RAGE x'+(Math.floor(n/L)+1):''}</small><div style="font-family:Bangers,Impact,sans-serif;font-size:21px;letter-spacing:1px;color:${n>=L?'#fcd34d':'#ff2a47'};line-height:1.1">${esc(BX[i][1].toUpperCase())}</div><div class='pb' style='height:8px;margin:5px 0 3px'><div style='width:${p}%;background:#ff1f3d'></div></div><small>PV ${rest.toLocaleString('fr-FR')} / ${inf.hp.toLocaleString('fr-FR')}</small></div><span class='m' style='font-size:22px'>›</span></div>`}catch(e){return ''}}
 function weekCard2(){var k=qInit(),H=S.hist.filter(function(h){return wkey(h.t0)==k}),L=['L','M','M','J','V','S','D'],dn=new Set(H.map(function(h){return (new Date(h.t0).getDay()+6)%7})),td=(new Date().getDay()+6)%7,y=dyI(),dk=dKey(),c=DCH[dNum()%DCH.length],g=!!y.g[dk],dd=!!y.c[dk],wk=wkey(Date.now()),n=0,cells='';
@@ -318,7 +290,6 @@ var _d0=dash;dash=function(){var h=_d0(),rb=restAct()?`<div class="card" style="
 
 var _wf2=wFin2;wFin2=function(a,ex,fb){var r=_wf2(a,ex,fb);try{var x=dyPay();if(x.r||x.b)setTimeout(function(){toast('Défis de la semaine versés : +'+(x.r+x.b)+' ⭐'+(x.b?' (dont bonus 7/7)':''));R()},2200)}catch(e){}return r};
 
-/* ===== GUIDE ===== */
 function hwB(ic,ti,bal,use,gain,sp){return `<div class='card' style='margin-bottom:10px'><div style='display:flex;justify-content:space-between;align-items:baseline'><h3>${ic} ${ti}</h3><b>${bal}</b></div><small class='m'>${use}</small><div style='font-weight:600;font-size:13px;margin:10px 0 4px'>Comment en gagner</div><ul style='margin:0;padding-left:18px;font-size:13.5px;line-height:1.5'>${gain.map(x=>`<li>${x}</li>`).join('')}</ul>${sp?`<div style='font-weight:600;font-size:13px;margin:10px 0 4px'>Où les dépenser</div><small class='m'>${sp}</small>`:''}</div>`}
 function cHowB(){qInit();var g=gI(),r=rk(),nx=DV[r.x+1];
 return `<div class='card' style='text-align:center'><b style='font-size:18px'>Guide</b><br><small class='m'>Tout ce que tu gagnes vient de ton entraînement. Un jour raté ne fait jamais rien perdre.</small></div>`
@@ -364,13 +335,10 @@ nx?'Prochain rang : <b>'+nx.lab+'</b>, encore '+(r.a+r.d.cost-r.pm)+' PM':'Rang 
 +`<div class='card' style='margin-bottom:10px'><h3>💾 Sauvegarde</h3><small class='m'>Tes données restent sur ton téléphone. Pense à les exporter de temps en temps (Profil > Réglages > Exporter mes données) et garde le texte dans tes Notes : tu pourras tout réimporter si besoin. Un rappel s’affiche sur l’accueil quand ta dernière sauvegarde date.</small></div>`}
 function cHow(){var e=$('#how');if(e)e.remove();var s=sheet('Guide',cHowB());s.id='how'}
 
-/* ===== PREMIERS PAS ===== */
 var FPS=[['','Crée ta première séance',function(){return S.ses.length>0},"T('train')"],['','Termine ta première séance (débloque Héros et Boutique)',function(){return S.hist.length>0},"T('train')"],['','Valide ta première quête',function(){return ((S.q&&S.q.done)||0)>=1},"T('quest')"],['','Fais ton premier tirage au gacha',function(){return gI().n>=1},"T('shop')"]];
 function fpI(){S.fp=S.fp||{};S.fp.d=S.fp.d||{};return S.fp}
 function fpSync(){var f=fpI();if(f.b)return;qInit();var msg=[],n=0;FPS.forEach(function(s,i){if(s[2]()){n++;if(!f.d[i]){f.d[i]=1;S.q.stars+=10;msg.push('+10 ⭐')}}});if(n==FPS.length){f.b=1;gI().tk+=1;msg.push('🎟️ +1 ticket de tirage offert')}if(msg.length){sv();setTimeout(function(){toast('Premiers pas : '+msg.join(' · '))},600)}}
-function fpCard(){var f=fpI();if(f.b)return '';var n=FPS.filter(function(s){return s[2]()}).length;return `<div class='card' style='border:2px solid #22c55e'><div style='display:flex;justify-content:space-between;align-items:baseline'><h3>Premiers pas</h3><small>${n}/${FPS.length}</small></div><div class='pb' style='margin:6px 0 8px'><div style='width:${n/FPS.length*100}%;background:#22c55e'></div></div>${FPS.map(function(s){return s[2]()?`<div class='m' style='padding:6px 2px;font-size:14px'>✔ ${s[1]}</div>`:`<button class='btn' style='margin:4px 0;padding:10px;text-align:left' onclick="${s[3]}">${s[1]} · +10 ⭐</button>`}).join('')}<small class='m' style='display:block;margin-top:4px'>Chaque étape rapporte 10 ⭐. Les 4 terminées : +1 🎟️ ticket de tirage offert.</small></div>`}
 
-/* ===== PERTE DOUCE DE PM + MODE REPOS ===== */
 function pmDecay(o,k){if(!S.hist.length)return;S.q.fz=S.q.fz||{};var lost=0,w=o,n=0,gr=0,gu=0,x0=rk().x;while(w<k&&n++<80){var ws=w,ses=S.hist.some(function(h){return wkey(h.t0)==ws});if(ses)S.q.ew=0;else if(S.q.rst&&w<=S.q.rst)S.q.fz[w]=1;else if(S.q.fz[w]){}else{var pw=new Date(w);pw.setDate(pw.getDate()-7);pw=pw.getTime();if((S.q.gel||0)>0&&(S.hist.some(function(h){return wkey(h.t0)==pw})||S.q.fz[pw])){S.q.gel--;S.q.fz[w]=1;gu=1}else{S.q.ew=(S.q.ew||0)+1;var r=rk(),l=Math.max(0,Math.min([15,25,40][Math.min(2,S.q.ew-1)],r.pm));S.q.pm=(S.q.pm||0)-l;lost+=l;gr=1}}var d=new Date(w);d.setDate(d.getDate()+7);w=d.getTime()}
 sv();var x1=rk().x;if(lost&&x1<x0)setTimeout(function(){toast('Inactivité : −'+lost+' PM, tu redescends en '+DV[x1].lab+'. Ton meilleur rang ('+DV[Math.max(S.q.rk||0,x0)].lab+') reste noté. Reprends dès ta prochaine séance.')},900);else if(lost)setTimeout(function(){toast('Semaine sans séance : −'+lost+' PM. Reprends dès ta prochaine séance.')},900);else if(gu&&!gr)setTimeout(function(){toast('Semaine sans séance : ton gel a protégé ta série et tes PM.')},900);else if(gr)setTimeout(function(){toast('Semaine sans séance : tu n’as plus de PM à perdre.')},900)}
 function restOn(n){qInit();var k=wkey(Date.now()),l=k;for(var i=1;i<n;i++){var d=new Date(l);d.setDate(d.getDate()+7);l=d.getTime()}S.q.rst=l;sv();toast('Mode repos activé pour '+n+' semaine'+(n>1?'s':'')+' : pas de perte de PM, série protégée');R()}
@@ -380,7 +348,6 @@ function restCard(){qInit();var k=wkey(Date.now());if(restAct()){var d=new Date(
 var w=S.q.rst?Math.round((k-S.q.rst)/6048e5):99;if(w<4)return `<div class="card"><h3>Mode repos</h3><small>Disponible dans ${4-w} semaine${4-w>1?'s':''} (une pause par mois environ).</small></div>`;
 return `<div class="card"><h3>Mode repos</h3><small>Vacances, blessure, grosse fatigue : pendant la pause, tu ne perds aucun PM et ta série de semaines est protégée. Une pause à la fois, puis il faut attendre environ un mois.</small><div class="two" style="margin-top:8px"><button class="btn" style="margin:0" onclick="restOn(1)">1 semaine</button><button class="btn" style="margin:0" onclick="restOn(2)">2 semaines</button></div></div>`}
 
-/* ===== petits « ? » d'aide près des compteurs ===== */
 var HQ={s:'⭐ Plaques\n\nLa monnaie de l’app : elle sert au gacha et à la Boutique.\n\nTu en gagnes avec tes séances (de +30 à +10), les quêtes, le cadeau et le défi du jour, les boss et les montées de rang.',
 k:'🗝️ Sceaux\n\nUne monnaie rare : bannière premium du gacha et objets rares de la Boutique.\n\nTu en gagnes avec les trophées, les semaines parfaites, certains boss et le premier rang de chaque palier.',
 t:'🎟️ Tickets\n\n1 ticket = 1 tirage gratuit.\n\nTu en gagnes 1 par semaine où tu valides les 4 quêtes, et 1 en finissant les Premiers pas.',
@@ -390,7 +357,6 @@ w:'🔥 Série\n\nLe nombre de semaines d’affilée avec au moins une séance. 
 pr:'Prestige\n\nQuand tu atteins le plafond des 4 quêtes la même semaine, elles repartent avec un départ plus haut et plus de plaques. Maximum : 10.'};
 function hq(k){return `<span onclick="event.preventDefault();event.stopPropagation();say(HQ['${k}'])" style="display:inline-block;width:16px;height:16px;line-height:16px;border-radius:50%;background:#3a4150;color:#cbd5e1;font-size:11px;font-weight:700;text-align:center;margin-left:4px;vertical-align:middle;cursor:pointer">?</span>`}
 
-/* ===== THEMES : 4 classiques, 4 rares, 2 épiques, 2 légendaires ===== */
 var THM={
 '#38e8ff':{a2:'#38e8ff',bg:'#0b0e13',c:'#141a22',cb:'#1f2733',nav:'#0b0e13',fx:''},
 '#ef4444':{a2:'#ef4444',bg:'#0e1116',c:'#161b24',cb:'#232a36',nav:'#07070d',fx:''},
@@ -437,7 +403,6 @@ var _expD=expD;expD=function(){S.bk=Date.now();sv();_expD()};
 (function(){for(var i=0;i<SHOP.length;i++)if(SHOP[i][0]=='g1')SHOP[i][3]='Sauve ta série et tes PM si tu rates une semaine'})();
 function wlCard(){try{qInit();if(!S.hist.length||restAct()||(S.q.gel||0)>0)return '';var wk=wkey(Date.now());if(S.hist.some(function(h){return wkey(h.t0)==wk}))return '';if((new Date().getDay()+6)%7<3)return '';var r=rk(),l=Math.max(0,Math.min([15,25,40][Math.min(2,S.q.ew-1)],r.pm));if(!l)return '';return `<div class="card" style="border:2px solid var(--ol,#3a4150);padding:12px"><b>Une séance avant dimanche</b><br><small>Aucune séance cette semaine : une seule suffit pour garder tes ${l} PM. 💪</small><button class="btn" style="margin:8px 0 0" onclick="T('train')">Aller à l’entraînement</button></div>`}catch(e){return ''}}
 
-/* ===== HISTORIQUE DES BOSS + TEASER ===== */
 var bhAll=false;
 var BHM=['La fonte refroidit… et se refond déjà.','Il panse ses plaies au fond de sa caverne.','La pierre se reforme, éclat par éclat.','Ses os se rassemblent dans le noir.','Il ronge son frein au cœur du labyrinthe.','Il aiguise ses crocs dans la fumée.','Il attend la prochaine pleine lune.','Deux nouvelles têtes ont déjà repoussé.','Il rôde dans les profondeurs, patient.','Ses braises couvent sous la cendre.','Il guérit sur son sommet, plus furieux.','Le roi mort n’a jamais dit son dernier mot.','Ses pièces se réassemblent dans l’atelier.','Elle reviendra te chercher.','Le vide a encore faim.','Les flammes se rallument en silence.'];
 function bhRet(i,n){return (((i-(n%BX.length))%BX.length)+BX.length)%BX.length}
@@ -483,7 +448,6 @@ function cClean(){try{var d=cI();Object.keys(d.own).forEach(function(k){if(k[0]!
 var _csy=cSync;cSync=function(){cClean();return _csy()};
 cClean();
 
-/* ===== Animation d'ouverture du gacha ===== */
 (function(){var s=document.createElement('style');s.textContent=`
 .gcv{position:fixed;inset:0;z-index:99999;background:radial-gradient(circle at 50% 42%,#1b2133,#05060a 75%);display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;transition:background .6s}
 .gcv.dim{background:radial-gradient(circle at 50% 42%,#0c0f19,#000 70%)}
@@ -569,7 +533,6 @@ if(!alive())return;hn.remove();okBtn(1900)}
 }catch(e){finish(false)}})();
 };
 
-/* ===== CALENDRIER ===== */
 var calM=0,calD=null;
 function calHTML(){
 var now=new Date(),t0=new Date(now.getFullYear(),now.getMonth()+calM,1),y=t0.getFullYear(),m=t0.getMonth(),dim=new Date(y,m+1,0).getDate(),off=(t0.getDay()+6)%7,by={},today=new Date();today.setHours(0,0,0,0);var tt=today.getTime();
@@ -598,8 +561,6 @@ var dtO={};
 function calSum(){var n=new Date(),a=new Date(n.getFullYear(),n.getMonth(),1).getTime(),c=S.hist.filter(function(h){return h.t0>=a}).length;return c+' séance'+(c>1?'s':'')+' ce mois-ci'}
 (function(){var st=document.createElement('style');st.textContent=".dsum{cursor:pointer;display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-weight:700;font-size:18px;list-style:none}.dsum::-webkit-details-marker{display:none}.dsum small{margin-left:auto;font-weight:400;color:#8b94a3;font-size:13px}.dsum:after{content:'▸';color:#8b94a3}details[open]>.dsum:after{content:'▾'}details[open]>.dsum{margin-bottom:10px}";document.head.appendChild(st)})();
 
-/*SETS_MARK*/
-/* ===== Set Cirque des ténèbres : cartes illustrées, cadre dessiné par l'appli ===== */
 CK.cir=['🎪','Cirque des ténèbres'];CS.cir={n:'Cirque des ténèbres',st:400,tr:1,it:['g34']};CKO=['bos','cir'];
 var CIX=[["cr1", "Jongleur de flammes", "Feu", 0, 50, 3, 3, "Il jongle avec des torches enflammées pour hypnotiser la foule."], ["cr2", "Clown des brumes", "Illusion", 0, 45, 2, 4, "Son rire résonne dans la brume bien avant qu'on ne le voie."], ["cr3", "Funambule aux yeux vides", "Ombre", 0, 40, 4, 2, "Il avance sur un fil invisible, le regard vide, sans jamais tomber."], ["cr4", "Dompteur d'ombres", "Ombre", 1, 85, 5, 5, "Son fouet de lumière dompte les ombres qui rôdent sous le chapiteau."], ["cr5", "Illusionniste aux mille masques", "Illusion", 1, 75, 4, 6, "Chaque masque cache un visage différent, et aucun n'est le sien."], ["cr6", "Colosse enchaîné", "Force", 1, 95, 6, 4, "Il a brisé ses chaînes, mais attend toujours le signal du maître."], ["cr7", "Madame Minuit", "Temps", 2, 130, 7, 8, "Quand l'horloge sonne minuit, le spectacle commence et personne ne peut partir."], ["cr8", "Le Directeur écarlate", "Chaos", 2, 140, 8, 7, "Maître du chapiteau, il signe chaque contrat avec de l'encre rouge."], ["cr9", "La Grande Bête du chapiteau", "Force", 3, 210, 10, 9, "Elle dort sous la piste. Quand elle rugit, le chapiteau tremble."], ["cr10", "Le Marionnettiste du temps", "Temps", 3, 220, 9, 10, "Il tire les fils du temps, et chaque seconde danse à son rythme."]];
 CIX.forEach(function(x,i){CD.push([x[0],'cir',x[1],x[3],x[5],x[6],x[7],{img:'cards/cir'+(i<9?'0':'')+(i+1)+'.jpg',cir:1,pv:x[4],ty:x[2]}])});
@@ -636,30 +597,24 @@ s+='</g><rect x="1.5" y="1.5" width="197" height="277" rx="11.5" fill="none" str
 if(r>=1&&!L)s+='<rect x="1.5" y="1.5" width="197" height="277" rx="11.5" fill="none" stroke="#fff" stroke-width="1.4" opacity=".2"><animate attributeName="opacity" values=".1;'+(r>=3?'.9':r==2?'.7':'.45')+';.1" dur="'+(r>=3?2.2:3)+'s" repeatCount="indefinite"/></rect>';
 return s+'</svg>'};
 
-/* ===== Lisibilité des thèmes (Aurore et thèmes à fond dégradé) ===== */
 (function(){var s=document.createElement('style');s.textContent='html.fx-grad{--m:#aab4c4}html.fx-aurora{--m:#c0c9d8;--t:#ffffff}html.fx-aurora [style*="position:sticky"]{background:rgba(5,8,22,.86)!important;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}html.fx-aurora h1,html.fx-aurora h2,html.fx-aurora h3,html.fx-aurora .card b{text-shadow:0 1px 6px rgba(0,0,0,.65)}html.fx-aurora .card{border-color:#3a5088}html.fx-aurora .card small,html.fx-aurora small{color:#c0c9d8}html.fx-aurora .tabs{background:#050816}';document.head.appendChild(s)})();
 
-/* ===== Set Royaume des ombres ===== */
 CK.roy=['🏰','Royaume des ombres'];CS.roy={n:'Royaume des ombres',st:400,tr:1,it:['g27']};CKO=['bos','cir','roy'];
 var ROX=[["ro1", "Gobelin pilleur de tombes", "Ombre", 0, 45, 3, 2, "Il fouille les tombes des rois morts pour voler leurs trésors."], ["ro2", "Garde squelette", "Mort", 0, 50, 2, 4, "Il monte la garde depuis mille ans sans jamais dormir."], ["ro3", "Sorcière des marais", "Poison", 0, 40, 4, 2, "Ses potions soignent… ou font disparaître ceux qui les boivent."], ["ro4", "Chevalier de la lune noire", "Ombre", 1, 90, 5, 6, "Son serment le lie à un royaume que plus personne ne se rappelle."], ["ro5", "Archère elfe maudite", "Givre", 1, 80, 6, 4, "Sa flèche de glace ne rate jamais, même dans la nuit sans lune."], ["ro6", "Loup-garou des brumes", "Sang", 1, 95, 6, 4, "Il sort de la brume les nuits de pleine lune. On ne l'entend jamais venir."], ["ro7", "Nécromancien du trône d'os", "Mort", 2, 135, 8, 7, "Assis sur son trône, il commande aux morts qui ne dorment jamais."], ["ro8", "Reine vampire écarlate", "Sang", 2, 130, 7, 8, "Elle règne sur la nuit, et chaque étoile lui doit un peu de sang."], ["ro9", "Dragon des cendres éternelles", "Feu", 3, 215, 10, 9, "Il dort sur un tas d'or, et ses rêves font brûler des royaumes."], ["ro10", "Le Roi sans visage", "Ombre", 3, 225, 9, 10, "Sous sa couronne, il n'y a que le vide. Et le vide a faim."]];
 ROX.forEach(function(x,i){CD.push([x[0],'roy',x[1],x[3],x[5],x[6],x[7],{img:'cards/ro'+(i<9?'0':'')+(i+1)+'.jpg',cir:1,pv:x[4],ty:x[2]}])});
 
-/* ===== Set Néon 2099 ===== */
 CK.neo=['🌃','Néon 2099'];CS.neo={n:'Néon 2099',st:400,tr:1,it:['g28']};CKO=['bos','cir','roy','neo'];
 var NEX=[["ne1", "Livreur de drones", "Drone", 0, 45, 3, 3, "Il traverse la ville en dix minutes, quoi qu'il arrive."], ["ne2", "Hackeuse des ruelles", "Virus", 0, 40, 4, 2, "Elle ouvre n'importe quelle porte avec trois lignes de code."], ["ne3", "Garde de la mégacorp", "Cyber", 0, 50, 3, 4, "Il protège les tours de verre et ne pose jamais de questions."], ["ne4", "Samouraï néon", "Plasma", 1, 90, 6, 5, "Sa lame de plasma tranche l'acier comme l'eau."], ["ne5", "Chirurgienne des bas-fonds", "Cyber", 1, 80, 4, 6, "Elle recoud n'importe qui, à condition de ne rien demander."], ["ne6", "Pilote de moto fantôme", "Néon", 1, 85, 6, 4, "On ne voit que la traînée de lumière de sa moto."], ["ne7", "Reine du réseau", "Virus", 2, 130, 7, 8, "Elle voit tout ce qui passe par le réseau, et n'oublie rien."], ["ne8", "Tigre mécha de combat", "Mécha", 2, 140, 8, 7, "Une machine de guerre à l'instinct de prédateur."], ["ne9", "L'IA souveraine", "Néon", 3, 210, 9, 10, "Elle dirige la ville, et la ville ne s'en est pas rendu compte."], ["ne10", "Le Titan chromé", "Mécha", 3, 225, 10, 9, "Quand il marche, les tours s'inclinent."]];
 NEX.forEach(function(x,i){CD.push([x[0],'neo',x[1],x[3],x[5],x[6],x[7],{img:'cards/ne'+(i<9?'0':'')+(i+1)+'.jpg',cir:1,pv:x[4],ty:x[2]}])});
 
-/* ===== Set Gardiens des éléments ===== */
 CK.gar=['🌪️','Gardiens des éléments'];CS.gar={n:'Gardiens des éléments',st:400,tr:1,it:['g21']};CKO=['bos','cir','roy','neo','gar'];
 var GAX=[["ge1", "Gardien des braises", "Feu", 0, 50, 3, 3, "Il garde le dernier volcan allumé, un brasier à la fois."], ["ge2", "Prêtresse des marées", "Eau", 0, 45, 2, 4, "Elle lit l'avenir dans les vagues, et les vagues lui répondent."], ["ge3", "Chasseur des vents", "Vent", 0, 42, 4, 2, "Il suit les tempêtes à la trace, un arc de bois à l'épaule."], ["ge4", "Golem de roche", "Terre", 1, 95, 5, 6, "Il dort depuis mille ans. Il rêve encore de la montagne."], ["ge5", "Loup de foudre", "Foudre", 1, 80, 6, 4, "Il court entre deux éclairs et n'est jamais au même endroit."], ["ge6", "Moine de l'aube", "Lumière", 1, 85, 5, 5, "Sa prière allume le soleil, chaque matin, avant tout le monde."], ["ge7", "Phénix de cendres", "Feu", 2, 135, 8, 7, "Il meurt chaque soir et renaît chaque matin, plus fort."], ["ge8", "Léviathan des marées", "Eau", 2, 140, 7, 8, "Il commande aux marées, et les marées lui obéissent."], ["ge9", "Colosse des montagnes", "Terre", 3, 220, 10, 9, "Quand il se lève, les montagnes changent de place."], ["ge10", "Dragon des tempêtes", "Vent", 3, 215, 9, 10, "Chaque coup d'aile lève une tempête qui efface tout."]];
 GAX.forEach(function(x,i){CD.push([x[0],'gar',x[1],x[3],x[5],x[6],x[7],{img:'cards/ge'+(i<9?'0':'')+(i+1)+'.jpg',cir:1,pv:x[4],ty:x[2]}])});
 
-/* ===== Set Titans de la fonte ===== */
 CK.tit=['🏛️','Titans de la fonte'];CS.tit={n:'Titans de la fonte',st:400,tr:1,it:['g29']};CKO=['bos','cir','roy','neo','gar','tit'];
 var TFX=[["tf1", "Golem de ferraille", "Force", 0, 50, 3, 4, "Assemblé de plaques de fonte, il avance sans jamais se poser de questions."], ["tf2", "Spectre de l'armure", "Ombre", 0, 42, 3, 3, "Il garde une forge abandonnée depuis des siècles, sans jamais baisser sa garde."], ["tf3", "Gargouille de fonte", "Discipline", 0, 45, 4, 3, "Immobile sous l'orage, elle attend le moment de fondre sur sa proie."], ["tf4", "Valkyrie de l'acier", "Volonté", 1, 85, 6, 4, "Elle brandit sa lance comme un éclair, et nul ne tient devant elle."], ["tf5", "Minotaure des disques", "Rage", 1, 100, 6, 5, "Dans son antre, il soulève des disques que personne d'autre ne peut bouger."], ["tf6", "Samouraï de fer", "Discipline", 1, 80, 5, 6, "Son armure est forgée dans la fonte, et il n'a jamais reculé d'un pas."], ["tf7", "Hydre aux mille répétitions", "Cardio", 2, 130, 8, 7, "Tranche une tête, dix autres repartent : elle ne s'arrête jamais."], ["tf8", "Phénix de magnésie", "Volonté", 2, 120, 7, 8, "Chaque fois qu'il tombe, il renaît dans un nuage de poudre blanche."], ["tf9", "Atlas, porteur du monde", "Force", 3, 220, 10, 9, "Il soulève les planètes comme d'autres soulèvent une barre."], ["tf10", "Le Dieu de la fonte", "Force", 3, 230, 9, 10, "Dans sa forge divine, chaque coup de marteau fait trembler le monde."]];
 TFX.forEach(function(x,i){CD.push([x[0],'tit',x[1],x[3],x[5],x[6],x[7],{img:'cards/tf'+(i<9?'0':'')+(i+1)+'.jpg',cir:1,pv:x[4],ty:x[2]}])});
 
-/* ===== BOSS : nouveaux monstres + carte large noir et rouge ===== */
 BX.length=0;[['🦗','Mante des ruines','La Mante des ruines se replie dans les colonnes brisées. Elle reviendra, reste sur tes gardes.','« Je vous ai vus entrer. Je n’ai pas besoin de vous suivre. »'],['🧌','Troll des cavernes','Le Troll des cavernes s’écroule dans un grondement. Il reviendra, reste sur tes gardes.','« Ma grotte. Mes os. Mes règles. »'],['🦂','Scorpion des dunes','Le Scorpion des dunes s’enfouit dans le sable. Il reviendra, reste sur tes gardes.','« Le désert garde tout. Même les noms. »'],['🕷️','Arachné des forêts mortes','Arachné remonte dans sa toile, blessée. Elle reviendra, reste sur tes gardes.','« Chaque fil que tu touches me dit où tu es. »'],['🐺','Gardien chacal des tombes','Le Gardien chacal retourne à son tombeau. Il reviendra, reste sur tes gardes.','« Ceux qui pillent mes tombes rejoignent mes tombes. »'],['👹','Oni écarlate','L’Oni écarlate se dissout dans la fumée… Il reviendra, reste sur tes gardes.','« Brûlez votre village. Je m’occupe du reste. »'],['🦊','Kitsune à neuf queues','La Kitsune s’évanouit entre les torii. Elle reviendra, reste sur tes gardes.','« Chaque queue est une vie. Tu veux voir combien il m’en reste ? »'],['🪱','Ver des sables','Le Ver des sables plonge dans les dunes. Il reviendra, reste sur tes gardes.','« Sous vos pieds, depuis toujours. »'],['🦣','Mammouth des glaces','Le Mammouth des glaces s’éloigne dans la tempête. Il reviendra, reste sur tes gardes.','« Le dégel n’est jamais venu. »'],['🦑','Kraken des abysses','Le Kraken des abysses replonge dans l’océan. Il reviendra, reste sur tes gardes.','« La mer vous rend toujours. Pas entiers. »'],['🌳','Ancêtre de la forêt noire','L’Ancêtre de la forêt noire s’immobilise, racines dans la terre. Il reviendra, reste sur tes gardes.','« J’étais là avant vos villes. Je serai là après. »'],['🐢','Tortue-volcan','La Tortue-volcan s’enfonce dans la mer fumante. Elle reviendra, reste sur tes gardes.','« Je marche depuis mille ans. Je n’ai pas fini. »'],['🦖','Kaiju des tempêtes','Le Kaiju des tempêtes retourne dans l’orage. Il reviendra, reste sur tes gardes.','« La ville est trop petite pour nous deux. »'],['🦅','Seigneur des corbeaux','Le Seigneur des corbeaux se disperse en mille ailes. Il reviendra, reste sur tes gardes.','« Chaque plume est un témoin. Chaque témoin a faim. »'],['🌌','Dévoreur d’étoiles','Le Dévoreur d’étoiles se replie dans le vide. Il reviendra, reste sur tes gardes.','« Votre soleil est un amuse-gueule. »'],['🐲','Béhémoth du dernier jour','Le Béhémoth du dernier jour sombre dans la braise. Il reviendra, reste sur tes gardes.','« Le dernier jour a un nom. C’est le mien. »']].forEach(function(x){BX.push(x)});
 BCOL.length=0;['#84cc16','#9ca3af','#f59e0b','#a3e635','#fbbf24','#dc2626','#60a5fa','#d6a15a','#7dd3fc','#2dd4bf','#4ade80','#ef4444','#facc15','#9ca3af','#c084fc','#ff3d2e'].forEach(function(x){BCOL.push(x)});
 function bImg(i){i=i%BX.length;return 'cards/bs'+(i<9?'0':'')+(i+1)+'.jpg'}
@@ -714,7 +669,6 @@ BHM.length=0;['Elle guette déjà depuis les colonnes brisées.','Il panse ses p
 
 (function(){var Q=["Ne bouge pas. Je tranche vite.", "Un pas de plus, et je t’écrase.", "Une piqûre, et le désert te garde.", "Tu es déjà dans ma toile.", "Ton nom sera gravé sur ma tombe.", "Cours. La chasse n’en sera que plus belle.", "Neuf queues, neuf vies. Et toi, combien ?", "Le sol tremble. C’est moi qui monte.", "Le froid ne pardonne pas. Moi non plus.", "La mer t’a déjà avalé. Je finis le travail.", "J’étais là avant tes villes. Je serai là après.", "Mille ans de marche, et tu es sur mon chemin.", "Ta ville ne sera bientôt qu’un souvenir.", "Chaque plume te regarde.", "Ton soleil n’est qu’une bouchée.", "Le dernier jour a un nom. Le mien."];Q.forEach(function(q,i){BX[i][3]='« '+q+' »'})})();
 
-/* ===== Performance : les animations des cartes ne tournent que quand elles sont visibles ===== */
 (function(){if(!('IntersectionObserver' in window)||!window.MutationObserver)return;
 var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 var io=new IntersectionObserver(function(es){es.forEach(function(e){var s=e.target;try{if(e.isIntersecting&&!rm)s.unpauseAnimations();else s.pauseAnimations()}catch(_){}})},{rootMargin:'60px'});
@@ -725,7 +679,6 @@ document.querySelectorAll('svg').forEach(add)})();
 
 HQ.dj='🎁 Défis du jour\n\nChaque jour : un cadeau (+2 ⭐) et un petit défi (+3 ⭐).\n\n7 défis sur 7 dans la semaine : +10 ⭐ de bonus. Les ⭐ du défi sont versées dès ta 1ère séance de la semaine.\n\nUn jour raté ne fait rien perdre.';
 
-/* ===== Refonte Boutique : Thèmes + Titres + Cadres regroupés dans « Perso » ===== */
 function shGo(t){shT=(t=='theme'||t=='title'||t=='frame')?'perso':t;R()}
 function shHead(){var b=S.q.stars-(S.q.sp||0),T=[['gacha',bi('gacha'),'Gacha'],['cons',bi('cons'),'Bonus'],['perso',bi('perso'),'Perso']];return `<div style="position:sticky;top:env(safe-area-inset-top,0px);z-index:4;background:#0a0a12f2;padding:6px 0 8px;margin:-6px 0 8px"><div style="display:flex;justify-content:space-between;align-items:center"><h1 style="margin:0;font-size:30px">Boutique</h1><div style="text-align:right"><b>⭐ ${b}${hq('s')}</b> &nbsp; <b>🗝️ ${tpts()}${hq('k')}</b></div></div><div class="two" style="margin-top:8px">${T.map(function(t){return `<button class="btn ${shT==t[0]?'r':''}" style="margin:0;padding:8px 2px;font-size:13px" onclick="shGo('${t[0]}')">${t[1]}${t[2]}</button>`}).join('')}</div></div>`}
 function shGrid(K,own,row){var o=row?'<div style="display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-left:14px;margin:0 -14px;padding:2px 14px 8px;-webkit-overflow-scrolling:touch">':'<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">';SHOP.filter(function(s){return s[6]==K}).sort(function(a,b){return ((a[4]||0)+(a[5]||0)*100)-((b[4]||0)+(b[5]||0)*100)}).forEach(function(s){var has=K!='cons'&&(own[s[0]]||!(s[4]||s[5])),eq=K=='theme'?(S.th||'#38e8ff')==s[7]:K=='title'?S.ti==s[7]:(S.fr||'')==s[7],pv=K=='frame'?`<div style="display:flex;justify-content:center;margin:8px 0">${avt(s[7],54)}</div>`:K=='theme'?`${thSw(s[7])}`:`<div style="font-size:30px;margin:6px 0">${s[1]}</div>`;
@@ -734,10 +687,8 @@ function pShopV3(){qInit();var own=S.q.own=S.q.own||{},o=shHead();if(shT=='cons'
 return o+[['theme','🎨 Thèmes'],['title','🏷️ Titres'],['frame','🖼️ Cadres']].map(function(k){return `<div style="display:flex;justify-content:space-between;align-items:baseline;margin:14px 0 8px"><h3 style="margin:0">${k[1]}</h3></div>`+shGrid(k[0],own,1)}).join('')}
 function pShop(){qInit();return shT=='gacha'?shHead()+gachaBody():pShopV3()}
 shT='gacha';
-/* ===== Quêtes : en-tête plus court ===== */
 var _pQ=pQuest;pQuest=function(){var h=_pQ();h=h.replace(/<small>Réinitialisation lundi 00h · dans (\d+) j (\d+) h · Niveau (\d+) · (\d+) ⭐ par quête, \+(\d+) ⭐ si les 4 sont validées<\/small>/,'<small>Nouvelles quêtes dans $1 j $2 h · Niveau $3 · $4 ⭐ par quête, +$5 ⭐ si les 4 sont validées</small>');var m=h.indexOf('<small>Nouvelles quêtes dans');if(m<0)return h;var e=h.indexOf('</small>',m)+8;return h.slice(0,e)+qList()};
 
-/* ===== STATS SIMPLIFIÉES (onglet Héros > Stats) ===== */
 var stP='w',stV='v';
 function stGo(k,v){if(k=='p')stP=v;else stV=v;R()}
 function stSeg(k,cur,L){return `<div class='two' style='margin:0 0 12px'>${L.map(function(x){return `<button class='btn ${cur==x[0]?'r':''}' style='margin:0;padding:8px 2px;font-size:14px' onclick='stGo("${k}","${x[0]}")'>${x[1]}</button>`}).join('')}</div>`}
@@ -784,7 +735,6 @@ var o=stBil()+stProg();
 if((S.rec||[]).length)o+=`<div class="card"><h3>Records récents</h3>${S.rec.slice().reverse().slice(0,3).map(function(x){return `<div class="row"><span style="width:auto;flex:1">${esc(LIB[x.i].n)}</span><b>${x.kg} kg × ${x.r}</b></div>`}).join('')}</div>`;
 return o+stMore()}
 
-/* ===== QUÊTES SANS MENUS NI ICÔNES ===== */
 function qList(){
 var k=qInit(),W=S.q.w[k],o='<div style="height:8px"></div>';
 QV().forEach(function(d){
@@ -803,16 +753,13 @@ var _pQ2=pQuest;pQuest=function(){var E='(?:\\p{Extended_Pictographic}\\uFE0F?\\
 
 var _pH=pHero;pHero=function(){var h=_pH(),xp=0;h=h.replace(/<small>([^<]*?) · Niv\. (\d+)<\/small>(<\/div><\/div>)<b>(\d+) XP<\/b>/,function(m,c,n,e,x){xp=+x;return '<small>'+c+'</small>'+e+'<b style="font-size:22px">Niv. '+n+'</b>'});return h.replace(/<small>(\d+) XP avant le niveau (\d+)<\/small>/,function(m,r,n){return '<small>'+xp+' / '+(xp+ +r)+' XP · encore '+r+' pour le niveau '+n+'</small>'})};
 
-/* ===== SÉANCE MINIMUM 30 MIN ===== */
 var SEMIN=30;var _wE=wEnd;wEnd=function(){var a=S.act;if(a){var m=Math.floor((Date.now()-a.t0)/6e4);if(m<SEMIN){say('Une séance doit durer au moins '+SEMIN+' min pour être enregistrée.\n\nIl te reste '+(SEMIN-m)+' min.');return}}_wE()};
 
-/* ===== DÉFIS DU MOIS : se ferment une fois atteints ===== */
 function mcCard(){var d=new Date(),left=new Date(d.getFullYear(),d.getMonth()+1,1)-d,o=`<h3 style="margin-top:20px">Défis du mois</h3><small>Fin dans ${Math.ceil(left/864e5)} jours · grosses récompenses</small><div style="height:8px"></div>`;
 MC.forEach(function(c){var v=Math.min(mcVal(c[0]),c[3]),ok=(S.q.mc||{})[mk()+c[0]],id='mc'+c[0],rw='+'+c[4]+' ⭐'+(c[5]?' +1 🗝️':'');
 if(ok&&!qOpen[id]){o+=`<div class="card" style="padding:12px 14px;cursor:pointer;border-color:#1f6f3f" onclick="qOpen['${id}']=1;R()"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><b style="font-size:16px">${c[2]}</b><span style="font-weight:700;color:var(--g);white-space:nowrap">✓ Atteint</span></div></div>`;return}
 o+=`<div class="card" style="padding:14px"><div style="display:flex;justify-content:space-between;gap:8px${ok?';cursor:pointer':''}" ${ok?`onclick="qOpen['${id}']=0;R()"`:''}><b>${c[2]}</b><span style="${ok?'color:var(--g);font-weight:700':''}">${ok?'✓ Atteint':rw}</span></div><div class="pb" style="margin-top:8px"><div style="width:${v/c[3]*100}%"></div></div><small>${(Math.round(v*10)/10).toLocaleString('fr-FR')} / ${c[3]}</small></div>`});return o}
 
-/* ===== TROPHÉES : cartes par catégorie avec prochain objectif ===== */
 function trList(){
 var s=stat(),all=TR.length,got=TR.filter(function(t){return S.q.tr[t[0]]}).length,fmt=function(n){return (Math.round(n*10)/10).toLocaleString('fr-FR')};
 var o=`<h3 style="margin-top:20px">Trophées</h3><div class="card" style="padding:14px"><div style="display:flex;justify-content:space-between;align-items:baseline"><b>Débloqués</b><b>${got} / ${all}</b></div><div class="pb" style="margin:8px 0 0"><div style="width:${got/all*100}%"></div></div></div>`;
@@ -824,7 +771,6 @@ o+=`<div class="card" style="padding:14px;cursor:pointer" onclick="qOpen['${id}'
 return o}
 var _pQ3=pQuest;pQuest=function(){var h=_pQ3(),i=h.indexOf('<h3 style="margin-top:20px">Trophées</h3>');if(i<0)return h;return h.slice(0,i)+trList()};
 
-/* ===== NUTRITION : un seul sélecteur dans la carte ===== */
 var nuS='w';
 function nuGo(t){nuS=t;R()}
 function pNut(){
@@ -835,7 +781,6 @@ var pill=`<div style='display:flex;background:#0d0d16;border-radius:999px;paddin
 return `<h1>Nutrition</h1><div class='card' style='padding:16px'>${pill}<div style='display:flex;justify-content:space-between;align-items:baseline'><small>Aujourd’hui</small><small>${Math.max(0,g-v).toLocaleString('fr-FR')} ${u} restants</small></div><div style='font-size:36px;font-weight:800;margin:2px 0'>${v.toLocaleString('fr-FR')} <span style='font-size:16px;font-weight:600;color:#8b94a3'>/ ${g.toLocaleString('fr-FR')} ${u}</span></div><div class='pb' style='margin:8px 0 16px'><div style='width:${Math.min(100,v/g*100)}%'></div></div><div style='display:grid;grid-template-columns:repeat(${bt.length==3?3:2},minmax(0,1fr));gap:8px'>${bt.map(function(x){return `<button class='btn' style='margin:0;padding:12px 4px;font-size:16px' onclick='nuAdd("${t}",${x})'>+${x} ${u}</button>`}).join('')}</div><div style='display:flex;gap:8px;margin-top:10px'><input id='nc-${t}' inputmode='decimal' placeholder='Autre quantité' style='flex:1;min-width:0;margin:0'><button class='btn g' style='width:auto;margin:0;padding:0 16px' onclick='nuCustom("${t}",1)'>Ajouter</button><button class='btn' aria-label='Enlever' style='width:auto;margin:0;padding:0 14px;background:#4a1620' onclick='nuCustom("${t}",-1)'>−</button></div><small style='display:block;margin-top:12px;${done?'color:var(--g)':''}'>${done?'✓ Objectif atteint, +'+5*bo()+' ⭐ gagnées':'+'+5*bo()+' ⭐ quand l’objectif est atteint'}</small></div><button class='chip' style='border:0;color:var(--t);margin:4px 0 0' onclick='nuGo("g")'>Modifier mes objectifs</button>`}
 var _ng=nuGoals;nuGoals=function(){_ng();nuS='w';R()};
 
-/* ===== PROGRESSION LIÉE DES QUÊTES : 2 paliers d'avance max sur le dernier palier commun ===== */
 var QLK=2;
 function qLvMin(L){var mn=1e9;QD.forEach(function(d){mn=Math.min(mn,L[d[0]]||0)});return mn}
 function qBase(L){return S.q.qb==null?qLvMin(L):Math.min(S.q.qb,qLvMin(L))}
@@ -843,7 +788,6 @@ function qLvOf(){var L={};QD.forEach(function(d){L[d[0]]=((S.q.lv||{})[d[0]])||0
 function qLvs(a){var W=(S.q.w&&S.q.w[S.q.cur])||{},L0=qLvOf(),b=qBase(L0),L={};QD.forEach(function(d){L[d[0]]=L0[d[0]]+(a&&W[d[0]+'_ok']&&L0[d[0]]<b+QLK?1:0)});return L}
 var _qT=qTarget;qTarget=function(d,k,a){if(!a)return _qT(d,k,0);return _qT(d,k,qLvs(1)[d[0]]-((S.q.lv||{})[d[0]]||0))};
 var _qi3=qInit;qInit=function(){var o=S.q&&S.q.cur,P=o&&S.q.w&&S.q.w[o]||{},L0=null,b=0,pr0=S.q&&S.q.pr||0;if(o&&S.q.lv){L0=qLvOf();b=qBase(L0)}var k=_qi3();if(o&&o!==k&&S.q&&S.q.lv){if((S.q.pr||0)!=pr0){S.q.qb=0}else if(L0){var L={},mn=1e9,mx=-1;QD.forEach(function(d){var v=L0[d[0]]+(P[d[0]+'_ok']&&L0[d[0]]<b+QLK?1:0);L[d[0]]=v;mn=Math.min(mn,v);mx=Math.max(mx,v)});S.q.lv=L;S.q.qb=mn==mx?mn:b}sv()}return k};
-/* ===== ZOOM SUR LES CARTES TIRÉES ===== */
 var GRES=[];
 function cZoomTxt(r){return r.st=='new'?'NOUVEAU':r.st=='lv'?'NIV. '+r.lv+(GSU[r.r]?' · +'+GSU[r.r]+' ✨':''):'+'+GSH[r.r]+' ✨'}
 function cZoom(i){
@@ -862,21 +806,17 @@ d.addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTo
 document.body.appendChild(d)}
 function cZoomId(id){var o=cOwn(id);if(!o)return;GRES=[{id:id,lv:cLv(id),st:'x',r:cGet(id).r}];cZoom(0)}
 var _cDet=cDet;cDet=function(id){var r=_cDet.apply(this,arguments);try{if(cOwn(id)){var a=document.querySelectorAll('.sheet'),sh=a[a.length-1],v=sh&&sh.querySelector('svg');if(v&&v.parentNode){v.parentNode.style.cursor='zoom-in';v.parentNode.onclick=function(){cZoomId(id)}}}}catch(e){}return r};
-/* ===== COLONNE PRÉCÉDENT (comme Hevy) ===== */
 (function(){var st=document.createElement('style');st.textContent='.pvb{flex:0 0 86px;color:var(--m);font-size:13px;padding:8px 0;text-align:center;white-space:nowrap;cursor:pointer}.pvb:active{color:var(--t)}';document.head.appendChild(st)})();
 function pvTxt(l,j,F){var s=l&&l[j];if(!s)return '—';return F[0]=='kg'?(s.kg||0)+' kg × '+(s.reps||0):(s.min||0)+' min · '+(s.kcal||0)+' kcal'}
 function pvFill(x,j){var e=S.act.exos[x],l=last(e.i),s=l&&l[j];if(!s)return;var F=LIB[e.i].c?['min','kcal']:['kg','reps'],t=e.sets[j];t[F[0]]=s[F[0]];t[F[1]]=s[F[1]];sv();wR()}
 
-/* ===== DÉVOILEMENT PROGRESSIF ===== */
 function UNL(k){var n=S.hist.length;if(n>=5)return true;if(k=='hero'||k=='shop')return n>=1;if(k=='coll')return gI().n>0;if(k=='mc')return ((S.q&&S.q.wc)||0)>=1;return true}
 var _Tunl=T;T=function(t){if((t=='hero'||t=='shop')&&!UNL(t)){toast('Se débloque après ta 1re séance');return}_Tunl(t)};
 var _bM=bossMini;bossMini=function(){return UNL('hero')?_bM.apply(this,arguments):''};
 var _qV9=qView;qView=function(o,s,pt){if(UNL('mc'))return _qV9(o,s,pt);qT='sem';var h=_qV9(o,s,pt);h=h.replace(/<div class="two" style="margin-top:8px">(?:(?!<\/div>).)*<\/div>/s,'');return h};
 var _R9=R;R=function(){var r=_R9.apply(this,arguments);try{['hero','shop'].forEach(function(k){var b=document.getElementById('t-'+k);if(b)b.style.display=UNL(k)?'':'none'})}catch(e){}return r};
-/* ===== SUPPRESSION PAR GLISSEMENT : robustesse (annulation tactile) ===== */
 document.addEventListener('touchcancel',function(){document.querySelectorAll('.swr .card').forEach(function(c){c.style.transition='';if(c.style.transform&&c.style.transform!='translateX(-96px)')c.style.transform=''})},{passive:true});
 
-/* ===== ANIMATIONS PREMIUM ===== */
 var GPM=0;
 (function(){var st=document.createElement('style');st.textContent=`
 .pmi{position:absolute;left:0;right:0;top:0;bottom:0;display:flex;align-items:center;justify-content:center;pointer-events:none;overflow:hidden;z-index:2}
@@ -900,7 +840,6 @@ function pmRing(){var d=function(r,da,w,c,o){return '<circle cx="150" cy="150" r
 function pmRing2(){var g='';for(var i=0;i<12;i++){g+='<line x1="150" y1="30" x2="150" y2="46" transform="rotate('+(i*30)+' 150 150)" stroke="#fde68a" stroke-width="3"/>'}return '<circle cx="150" cy="150" r="112" fill="none" stroke="#fbbf24" stroke-width="2.5"/><circle cx="150" cy="150" r="96" fill="none" stroke="#fde68a" stroke-width="1.5" stroke-dasharray="3 7"/>'+g}
 
 
-/* ===== Thèmes adoucis (les clés restent, seules les couleurs changent) ===== */
 (function(){var N={
 '#38e8ff':{ac:'#5cc8d8',a2:'#7fd6e2',bg:'#0e1318',c:'#161d25',cb:'#222c37',nav:'#0b0f14',fx:''},
 '#ef4444':{ac:'#d9645f',a2:'#e58a7a',bg:'#141011',c:'#1d1718',cb:'#2e2425',nav:'#0e0b0c',fx:''},
@@ -921,15 +860,12 @@ SHOP.forEach(function(s){if(D[s[0]]){s[2]=D[s[0]][0];s[3]=D[s[0]][1]}})})();
 var _atF=applyTh;applyTh=function(){_atF();var k=S.th||'#38e8ff',h=thSp(k),ac=h.ac||k,st=document.documentElement.style;st.setProperty('--r',ac);var n=parseInt(ac.slice(1),16),L=.299*(n>>16)+.587*(n>>8&255)+.114*(n&255);st.setProperty('--rt',L>150?'#0b0b12':'#fff')};
 thSw=function(h){var t=thSp(h),a=t.ac||h;return '<div style="width:68px;height:42px;border-radius:10px;background:'+(t.bgi&&t.bgi!='none'?t.bgi+','+t.bg:t.bg)+';border:2px solid '+a+';margin:8px auto;display:flex;align-items:flex-end;padding:6px;box-sizing:border-box"><div style="height:10px;width:100%;border-radius:4px;background:linear-gradient(90deg,'+a+','+t.a2+')"></div></div>'};
 
-/* ===== Loup mascotte ===== */
 function wolfSvg(w,fur,eye){return '<svg viewBox="420 360 1180 1330" width="'+w+'" height="'+Math.round(w*1330/1180)+'" aria-hidden="true" style="display:block"><polygon points="834,376 1044,581 851,691" fill="#101b27"/><polygon points="1049,378 1045,582 848,695 734,805 711,918 440,1080 516,1181 550,1207 668,1207 904,1142 996,1182 1224,1015 948,1400 948,1668 1299,1317 1299,1051 1178,864 1584,1240 1545,959 1409,852 1511,843 1289,634" fill="'+(fur||'#43556a')+'" stroke="#8fa3b8" stroke-width="10"/><polygon points="993,809 842,862 783,926 884,909 926,853" fill="'+(eye||'var(--r)')+'"/></svg>'}
 function wolfCard(t,s){return '<div class="card" style="display:flex;gap:14px;align-items:center"><div style="flex:none">'+wolfSvg(64)+'</div><div><b style="font-size:17px">'+t+'</b><div class="m" style="font-size:14px;margin-top:3px">'+s+'</div></div></div>'}
 (function(){var o=pHome;pHome=function(){var h=o();return h.replace(/<div class="card m">Aucune séance terminée[^<]*<\/div>/,wolfCard('La meute t’attend','Lance ta première séance depuis « Entraînement ».'))};
 var t=pTrain;pTrain=function(){var h=t();return S.ses.length?h:h.replace('</h1>','</h1>'+wolfCard('Pas encore de séance','Crée la première, le loup veille.'))}})();
-/* ===== Quête validée : simple message, sans animation ===== */
 var _qAm=qAdd;qAdd=function(id){var al=window.alert;window.alert=function(m){window.alert=al;m=String(m||'');if(/PLAFOND ATTEINT/.test(m))return say(m.replace(/🏆|💪|🎁/g,'').replace(/ +\n/g,'\n').trim());if(/^Quête validée|Semaine complète/.test(m))return toast(m.replace(/\n\n/g,' · ').replace(/\n/g,' ').trim());return al.call(window,m)};try{_qAm(id)}finally{window.alert=al}};
 
-/* ===== Icônes sobres : série, gel, prestige ===== */
 var ICO3={'🔥':'<path d="M12 3c1 3.5 5 5.5 5 10a5 5 0 01-10 0c0-2 1-3 2-4 .5 1.5 1.5 2 2 2 0-3-1-5 1-8z"/>','❄':'<path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9M9.5 4.5L12 7l2.5-2.5M9.5 19.5L12 17l2.5 2.5"/>','🔱':'<path d="M12 3v18M6 4v5a6 6 0 0012 0V4"/>'};
 var RKP=[['#e8a066','#c9783a','#8f4f22','#4e280f'],['#f4f7fa','#c4ccd6','#8d97a5','#4f5864'],['#ffe27a','#f5b82e','#c4821a','#6d430a'],['#e6fbff','#9fe3ee','#5fb4c6','#256474'],['#e1f2ff','#7cc0ff','#3a82d6','#1a4585'],['#eee2ff','#b794f6','#7c4fd0','#3f2080'],['#ffd6dc','#ff6b81','#d12f4c','#6e1024']];
 function rkSvg(i){var c=RKP[i],n=[2,3,3,4,4,5,5][i],o='',cx=32,cy=31;function f(a){return a.map(function(p){return p[0].toFixed(1)+','+p[1].toFixed(1)}).join(' ')}
@@ -974,12 +910,10 @@ input,textarea{border:0 !important;border-bottom:2px solid #2c3746 !important;bo
 .swr{clip-path:polygon(0 0,calc(100% - 16px) 0,100% 16px,100% 100%,16px 100%,0 calc(100% - 16px)) !important}
 `;document.head.appendChild(s)})();
 
-/* ===== GALERIE DES EMBLÈMES DE PRESTIGE ===== */
 function prGallery(){var pr=(S.q&&S.q.pr)||0,c='';for(var n=0;n<=10;n++){var ok=n<=pr,cur=n==pr;c+=`<div style="text-align:center;padding:4px 0"><div style="display:flex;justify-content:center;${ok?'':'filter:grayscale(1) brightness(.8);opacity:.5'}">${prImg(n,56)}</div><small style="display:block;margin-top:2px;${cur?'color:var(--r);font-weight:800':'color:var(--m)'}">${n==0?'Départ':n==10?'MAX':n}</small></div>`}
 return `<details class="card"><summary style="cursor:pointer;font-weight:700">Tous les emblèmes de prestige</summary><small class="m" style="display:block;margin:8px 0">Chaque prestige a son propre emblème. Tu débloques le suivant en refaisant le plafond des 4 quêtes la même semaine.</small><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:2px">${c}</div></details>`}
 var _rkP=rkPage;rkPage=function(){return _rkP()+prGallery()};
 
-/* ===== Récompenses de prestige ===== */
 (function(){var s=document.createElement('style');s.textContent=`.fr-pac{box-shadow:0 0 0 2px #0b1014,0 0 0 5px #cbd5e1,0 0 12px #94a3b8aa}
 .fr-pau{animation:pau 1.8s infinite ease-in-out}@keyframes pau{0%,100%{box-shadow:0 0 0 3px #ff1f3d,0 0 8px #ff1f3d88}50%{box-shadow:0 0 0 3px #ff6b6b,0 0 24px 7px #ff1f3d}}
 .fr-pbr::before,.fr-pvi::before,.fr-pleg::before,.fr-pspe::before{content:'';position:absolute;inset:-5px;border-radius:50%;z-index:0;animation:spin 3s linear infinite}
@@ -1002,11 +936,9 @@ return `<details class="card"><summary style="cursor:pointer;font-weight:700">R�
 var _rkP3=rkPage;rkPage=function(){return _rkP3()+prRewards()};
 prSync();var _Rp=R;R=function(){prSync();prClaim();return _Rp.apply(this,arguments)};
 
-/* ===== Filet de sécurité : une carte qui plante n'empêche plus la collection de s'ouvrir ===== */
 var _csSafe=cSvg;cSvg=function(){try{return _csSafe.apply(this,arguments)}catch(e){return "<div class='card' style='text-align:center'><small>Carte indisponible</small></div>"}};
 var _cColSafe=cCol;cCol=function(){try{_cColSafe()}catch(e){say('Erreur collection : '+(e&&e.message||e))}};
 
-/* ===== Menus à glissement : emblèmes et récompenses de prestige ===== */
 var PRSL='display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:14px;margin:0 -14px;padding:4px 14px 10px;-webkit-overflow-scrolling:touch';
 prGallery=function(){var pr=(S.q&&S.q.pr)||0,c='';for(var n=0;n<=10;n++){var ok=n<=pr,cur=n==pr;c+=`<div style="flex:none;width:92px;scroll-snap-align:start;text-align:center;padding:8px 0;border-radius:10px;background:#0e141b;${cur?'border:1px solid #ff6b6b':'border:1px solid #2a303b'}"><div style="display:flex;justify-content:center;${ok?'':'filter:grayscale(1) brightness(.8);opacity:.55'}">${prImg(n,64)}</div><small style="display:block;margin-top:4px;${cur?'color:#ff6b6b;font-weight:800':'color:var(--m)'}">${n==0?'Départ':n==10?'MAX':'Prestige '+n}</small></div>`}
 return `<details class="card"><summary style="cursor:pointer;font-weight:700">Tous les emblèmes de prestige</summary><div style="${PRSL}">${c}</div></details>`};
@@ -1015,7 +947,6 @@ c+=`<div style="flex:none;width:150px;scroll-snap-align:start;text-align:center;
 return `<details class="card"><summary style="cursor:pointer;font-weight:700">Récompenses de prestige</summary><div style="${PRSL}">${c}</div></details>`};
 
 
-/* ===== Boutique Perso retravaillée : 10 titres, 10 cadres, titre de départ, animations uniformes ===== */
 (function(){
 var S0=function(){return (typeof S!='undefined'&&S.q&&S.q.own)||{}};
 var T={n5:[0,0],n6:[60,0],n7:[100,0],n9:[150,0],n3:[220,0],n11:[300,0],n10:[400,0],n4:[600,1],n17:[900,2],n18:[1500,3]};
@@ -1037,7 +968,6 @@ var st=document.createElement('style');st.textContent=`.fr-fire,.fr-toxic{animat
 .fr-champ::before,.fr-sun::before,.fr-galaxy::before,.fr-rk5::before,.fr-rk6::before,.fr-pm::before,.fr-pbr::before,.fr-pleg::before,.fr-pspe::before,.fr-pco::before,.fr-pdu::before{animation-duration:4s!important;animation-timing-function:linear!important}`;document.head.appendChild(st)})();
 
 
-/* ===== Badges : 15 images à la place des anciens emojis ===== */
 (function(){
 var NB=[['Aizen',3],['Axel Blaze',1],['Djock',0],['Dracaufeu',2],['Ectoplasma',1],['Gingka',1],['Light Yagami',1],['Mark Evans',0],['Naruto',1],['Onizuka',0],['Rocket',0],['Ryuga',2],['Shawn Frost',2],['Tag',0],['Tekno',0]];
 var OLD=['g1','g2','g3','g4','g5','g6','g19','g20','g21','g27','g28','g34'];
@@ -1053,7 +983,6 @@ if(S.bd&&!(S.bd.length==1&&S.bd.charCodeAt(0)>=0xE020&&S.bd.charCodeAt(0)<=0xE03
 GEX[2]=160;
 GP.forEach(function(i){if(i[1]=='badge')i[4]=2});
 })();
-/* ===== Modifier mon profil ===== */
 var PEL=[];
 function pOwned(ty){var own=(S.q&&S.q.own)||{},g=gI(),o=[];SHOP.forEach(function(s){if(s[6]==ty&&(own[s[0]]||!(s[4]||s[5])))o.push([s[2],s[7]])});GP.forEach(function(i){if(i[1]==ty&&g.own[i[0]])o.push([i[3],i[5]])});var seen={};return o.filter(function(x){if(seen[x[1]]||(ty=='frame'||ty=='badge')&&!x[1])return false;seen[x[1]]=1;return true})}
 function pRow(ty,cur,key,none,mk){PEL=PEL.length?PEL:[];var L=pOwned(ty),h='<div style="display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:14px;margin:0 -14px;padding:4px 14px 10px;-webkit-overflow-scrolling:touch">',items=(none?[['Aucun','']]:[]).concat(L);
@@ -1072,7 +1001,6 @@ function pEdit(){var d=document.getElementById('pedit');if(d)d.remove();d=sheet(
 var _Rpe=R;R=function(){var r=_Rpe.apply(this,arguments);try{var d=document.getElementById('pedit');if(d){var sc=d.querySelector('.sc'),x=sc.scrollTop,rows=[].map.call(sc.querySelectorAll('div[style*="overflow-x"]'),function(e){return e.scrollLeft}),f=document.activeElement&&document.activeElement.id=='pedn';if(!f){sc.innerHTML=pEdBody();sc.scrollTop=x;[].forEach.call(sc.querySelectorAll('div[style*="overflow-x"]'),function(e,i){e.scrollLeft=rows[i]||0})}}}catch(e){}return r};
 saveP=function(){var n=function(s){return parseFloat(String($(s).value).replace(',','.'))||0};S.p.h=n('#ph');S.p.sg=Math.min(14,Math.round(n('#pw')));S.p.start=n('#ps');S.p.goal=n('#pg');sv();R();alert('Enregistré ✅')};
 (function(){var s=document.createElement('style');s.textContent='[style*="overflow-x"]{scrollbar-width:none;-ms-overflow-style:none}[style*="overflow-x"]::-webkit-scrollbar{display:none;width:0;height:0}[style*="overflow-x"]::-webkit-scrollbar-button{display:none}';document.head.appendChild(s)})();
-/* ===== pictogrammes sobres (traits fins) ===== */
 (function(){
 var P={'\u{1F464}':'<circle cx="12" cy="8" r="3.6"/><path d="M5 20c0-3.7 3.1-6 7-6s7 2.3 7 6"/>',
 '⚡':'<path d="M13 3L5.5 13.5H11L10 21l8-10.5h-5.5z"/>',
@@ -1086,7 +1014,6 @@ var _i2=icoSweep;
 icoSweep=function(root){_i2(root);try{var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:function(n){var p=n.parentNode&&n.parentNode.nodeName;return (RXI.test(n.nodeValue)||RXD.test(n.nodeValue))&&!/^(SCRIPT|STYLE|TEXTAREA|INPUT|TITLE|OPTION)$/.test(p)&&!(n.parentNode.closest&&n.parentNode.closest('svg'))?1:2}}),L=[],n;while(n=w.nextNode())L.push(n);
 L.forEach(function(t){try{var v=t.nodeValue.replace(DR,'');if(!RXI.test(v)){t.nodeValue=v.replace(/\s+$/,function(m){return m.length>1?' ':m});return}var f=document.createDocumentFragment();v.split(SPL).forEach(function(s){if(!s)return;if(P[s]){var h=document.createElement('span'),big=s=='\u{1F464}';h.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true" style="width:'+(big?'1em':'1.05em')+';height:'+(big?'1em':'1.05em')+';vertical-align:-.17em;stroke:'+(big?'#6b7280':'currentColor')+';fill:none;stroke-width:'+(big?'1.6':'1.8')+';stroke-linecap:round;stroke-linejoin:round">'+P[s]+'</svg>';f.appendChild(h.firstChild)}else f.appendChild(document.createTextNode(s))});t.parentNode.replaceChild(f,t)}catch(e){}})}catch(e){}};
 })();
-/* ===== Économie v2 : badges à 100 éclats + sources d'éclats régulières ===== */
 (function(){
 GEX[2]=100;
 function eco(){qInit();var e=S.q.eco;
@@ -1104,7 +1031,6 @@ e.h=S.hist.length;
 if(n){g.sh+=n;sv();setTimeout(function(){toast(m.join(' · '))},900)}}catch(x){}}
 var _Re=R;R=function(){var r=_Re.apply(this,arguments);ecoSync();return r};
 })();
-/* ===== Pop-ups : même direction artistique que le reste de l'app ===== */
 (function(){
 var s=document.createElement('style');s.textContent='#toast{text-align:left !important;white-space:pre-line !important;font-family:"Barlow Condensed","Avenir Next Condensed","Arial Narrow","Roboto Condensed",sans-serif !important;font-style:italic !important;font-weight:700 !important;font-size:17px !important;letter-spacing:.03em !important;line-height:1.25 !important;padding:12px 18px !important;clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,14px 100%,0 calc(100% - 14px)) !important;box-shadow:none !important;border:0 !important;border-left:4px solid var(--r) !important}.dlgM{margin:2px 0 4px;color:#e6e9ef}.dlgH{margin:0 0 6px !important}.dlgS{display:block;margin-top:6px;color:#9aa3b2;font-size:14px;line-height:1.35}';document.head.appendChild(s);
 var _t=toast;toast=function(t){_t(t);try{var d=document.getElementById('toast');if(d){d.textContent=String(t).replace(/ · /g,'\n')}}catch(e){}};
@@ -1116,7 +1042,6 @@ two.style.marginTop='16px'}catch(e){}};
 say=function(m){dlg(m)};ask=function(m,f){dlg(m,f)};window.alert=say;
 })();
 
-/* ===== Sets : 6 badges exclusifs + titres exclusifs ===== */
 var XCL=['g116','g117','g118','g119','g120','g121','g127'];
 (function(){
 var NB2=[['Thanos','bos','Dieu de la fonte'],['Hisoka','cir','Maître du cirque'],['All For One','roy','Seigneur des ombres'],['Spider-Man 2099','neo','Tisseur de néons'],['Thor','gar','Maître des éléments'],['Mashle','tit','Colosse de fonte']];
@@ -1129,13 +1054,11 @@ NB2.forEach(function(b,i){
 try{var g=gI(),d=cI();CKO.forEach(function(k){if(d.cl[k])CS[k].it.forEach(function(id){if(!g.own[id])g.own[id]=Date.now()})})}catch(e){}
 })();
 
-/* ===== Badge par défaut (photo) ===== */
 (function(){
 if(!GP.some(function(x){return x[0]=='g127'}))GP.push(['g127','badge',BDCH(21),'Ryan',0,BDCH(21)]);
 try{var g=gI();if(!g.own.g127)g.own.g127=Date.now();if(!S.bdd){S.bdd=1;if(!S.bd)S.bd=BDCH(21);sv()}}catch(e){}
 })();
 
-/* ===== Glisser de gauche à droite pour revenir en arrière ===== */
 (function(){
 var st=null,EDGE=28;
 function top(){var a=document.querySelectorAll('.sheet');return a.length?a[a.length-1]:null}
@@ -1175,7 +1098,6 @@ document.addEventListener('touchcancel',end,{passive:true});
 })();
 
 
-/* ===== Carnet : pages de texte libre et tableaux perso ===== */
 CIP.note='<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5"/><path d="M9 13h7M9 17h5"/>';
 CIP.grid='<rect x="4" y="4" width="16" height="16" rx="1.5"/><path d="M4 10h16M4 15h16M10 4v16"/>';
 var nbT0=0;
@@ -1219,7 +1141,6 @@ function nbAdd(id,k,d){var p=nbP(id);if(!p)return;
 function nbDel(id){var p=nbP(id);if(!p)return;ask('Supprimer la page « '+(p.name||'Sans titre')+' » ?',function(){S.nb=nbL().filter(function(x){return x.id!=id});sv();var e=$('#nbp');if(e)e.remove();nbRefresh()})}
 (function(){var t=pTrain;pTrain=function(){var h=t(),n=nbL().length,c='<div class="card" onclick="nbOpen()" style="display:flex;align-items:center;gap:12px;cursor:pointer">'+ci('note',22)+'<div style="flex:1"><h3 style="margin:0">Carnet</h3><small class="m">'+(n?n+' page'+(n>1?'s':''):'Notes et tableaux perso')+'</small></div><span class="m">›</span></div>';return h.replace('</h1>','</h1>'+c)}})();
 
-/* ===== Calculateur de charges + mode avancé par exercice ===== */
 var RTS=[100,95.5,92.2,89.2,86.3,83.7,81.1,78.6,76.2,73.9,70.7,68];
 function pctRM(reps,rpe){var n=reps+(10-rpe),i=n-1;if(i<=0)return 1;if(i>=11)return Math.max(.4,(68-2.6*(n-12))/100);var a=Math.floor(i),f=i-a;return (RTS[a]+(RTS[a+1]-RTS[a])*f)/100}
 function rndK(x,st){st=st||2.5;return Math.round(x/st)*st}
@@ -1234,7 +1155,6 @@ function advPlan(P){var o={top:null,bo:[],wu:[]},rm=nIn(P.rm);if(!(rm>0))return 
  var nw=Math.max(0,Math.min(6,Math.round(+P.wu||0)));if(nw)WUP[nw].forEach(function(a){o.wu.push({reps:a[1],kg:Math.max(st,rndK(w*a[0],st)),pct:a[0]})});
  return o}
 function stp(){return (S.cl&&+S.cl.st)||2.5}
-/* calculateur autonome */
 function calcL(){var e=$('#cl');if(e)e.remove();var s=sheet('Calculateur de charges',clBody());s.id='cl';clOut()}
 function clP(){return Object.assign({rm:'',tr:5,tp:6,bn:3,br:6,bp:10,wu:0,st:2.5},S.cl||{})}
 function clBody(){var P=clP(),sel=function(k,arr,fmt){return '<select onchange="clU(\''+k+'\',this.value)" style="background:var(--c2);color:var(--t);border:2px solid #3a4150;border-radius:6px;padding:8px;font-size:16px;width:90px">'+arr.map(function(v){return '<option value="'+v+'"'+(+P[k]==v?' selected':'')+'>'+(fmt?fmt(v):v)+'</option>'}).join('')+'</select>'},
@@ -1252,7 +1172,6 @@ function clOut(){var el=$('#clo');if(!el)return;var P=clP(),pl=advPlan(P);
  if(pl.bo.length)o+='<div class="card" style="text-align:center"><small class="m">Back-off · '+pl.bo.length+' × '+pl.bo[0].reps+(pl.bo[0].dp?' · −'+fkg(pl.bo[0].dp)+' % du top set':'')+'</small><h2 style="margin:6px 0;font-size:36px">'+fkg(pl.bo[0].kg)+' kg</h2><small class="m">Calcul exact : '+fkg(pl.bo[0].exact)+' kg</small></div>';
  if(pl.wu.length)o+='<div class="card"><h3>Échauffement · '+pl.wu.length+' série'+(pl.wu.length>1?'s':'')+'</h3>'+pl.wu.map(function(w){return '<div class="row"><span class="m" style="width:auto;flex:1">'+Math.round(w.pct*100)+' % du top set</span><b>'+fkg(w.kg)+' kg × '+w.reps+'</b></div>'}).join('')+'</div>';
  el.innerHTML=o}
-/* mode avancé */
 function advTogH(x,e){return ''}
 function advRows(x){var e=S.act.exos[x],TG={w:['Échauf.','#8b94a3'],t:['Top set','#f59e0b'],b:['Back-off','#38e8ff']},o='';
  e.sets.forEach(function(s,j){var t=s.ty,g=TG[t]||['Série','#8b94a3'],hd=(j==0||(e.sets[j-1].ty!=t));
@@ -1270,7 +1189,6 @@ function advAdd(x,ty){var e=S.act.exos[x],R={w:0,t:1,b:2},at=0,p=null;
 function advDel(x,j){var e=S.act.exos[x];if(e.sets.length<2)return;ask('Retirer cette série ?',function(){e.sets.splice(j,1);sv();wR()})}
 (function(){var t=pTrain;pTrain=function(){var h=t();return h.replace('onclick="calc1()">Calculateur 1RM</button>','onclick="calc1()">Calculateur 1RM</button><button class="btn" onclick="calcL()">Calculateur de charges</button>')}})();
 
-/* ===== Blocs de force (Carnet) ===== */
 var PGDEF={rm:'',tr:5,tp:6,bn:3,br:6,bp:10,wu:3,ns:3,nr:8,kf:''},PGIN='background:var(--c2);color:var(--t);border:2px solid #3a4150;border-radius:6px;padding:8px;font-size:16px;width:90px';
 function blD(){S.bl=S.bl||{};S.bl.b=S.bl.b||[];return S.bl}
 function blB(id){return blD().b.find(function(b){return b.id==id})}
@@ -1281,7 +1199,6 @@ function blAct(t){var r=null;blSort().some(function(b){var k=blK(b,t);if(k>=0){r
 function blEnd(b){return pgAdd(b.wk,7*b.n-1)}
 function blDt(t){var d=new Date(t),m=d.getMonth()+1,j=d.getDate();return d.getFullYear()+'-'+(m<10?'0':'')+m+'-'+(j<10?'0':'')+j}
 function blSub(b){var k=blK(b);return k>=0?'En cours · semaine '+(k+1)+' / '+b.n:(Date.now()<b.wk?'À venir':'Terminé')+' · '+b.n+' semaine'+(b.n>1?'s':'')}
-/* calcul des séries */
 function pgRo(x){return (x&&x.ro)||'p'}
 function pgPlS(e){var o={top:null,bo:[],wu:[],sets:[]},st=stp(),rm=nIn(e.rm),kf=nIn(e.kf),ns=Math.max(1,Math.min(10,Math.floor(+e.ns||0)||1)),nr=Math.max(1,Math.round(+e.nr||1)),tp=Math.min(10,Math.max(5,+e.tp||8)),w=0,pc=0;
  if(kf>0)w=kf;else if(rm>0){pc=pctRM(nr,tp);w=rndK(rm*pc,st)}
@@ -1303,11 +1220,9 @@ function pgSets(e,ro){var pl=pgPl(e,ro),a=[];
  if(pl.top)a.push({kg:pl.top.kg,reps:pl.top.reps,d:false,ty:'t',tr:fkg(pl.top.rpe)});
  pl.bo.forEach(function(b){a.push({kg:b.kg,reps:b.reps,d:false,ty:'b'})});
  if(!a.length)a.push({kg:'',reps:'',d:false,ty:'t'});return a}
-/* préremplissage à l'entraînement */
 function blPlanX(i){var A=blAct();if(!A)return null;var x=A.b.x.find(function(z){return z.i==i});if(!x)return null;var p=x.w[A.k],ro=pgRo(x);return p&&pgOk(p,ro)?{p:p,ro:ro}:null}
 function advOn(i){return !!blPlanX(i)}
 function advInit(i){var q=blPlanX(i);return q?pgSets(q.p,q.ro):[{kg:'',reps:'',d:false}]}
-/* résultat gardé dans le bloc */
 function pgS(s){var k=nIn(s.kg)||0;return fkg(k)+'×'+(s.reps===''||s.reps===undefined?0:s.reps)+(s.rpe!==undefined&&s.rpe!==''?' @'+s.rpe:'')}
 function pgB(B){if(!B.length)return '';var a=B[0],same=B.every(function(s){return s.kg==a.kg&&s.reps==a.reps});return same?B.length+'×'+a.reps+' @ '+fkg(nIn(a.kg)||0):B.map(pgS).join(' / ')}
 function pgRes1(r,ro){var vol=Math.round(r.sets.reduce(function(a,s){return a+(nIn(s.kg)||0)*(nIn(s.reps)||0)},0));
@@ -1317,7 +1232,6 @@ function pgRes1(r,ro){var vol=Math.round(r.sets.reduce(function(a,s){return a+(n
 function blRec(h,t0){var A=blAct(t0);if(!A)return;var ch=0;
  h.exos.forEach(function(r){var x=A.b.x.find(function(z){return z.i==r.i});if(!x||!pgOk(x.w[A.k],pgRo(x)))return;x.r=x.r||[];x.r[A.k]=x.r[A.k]||[];x.r[A.k].push(pgRes1(r,pgRo(x)));ch=1});if(ch)sv()}
 (function(){var t=wFin2;wFin2=function(a,ex,fb){var n=S.hist.length;t.apply(this,arguments);try{if(a&&S.hist.length>n)blRec(S.hist[S.hist.length-1],a.t0)}catch(er){}}})();
-/* Carnet : carte Blocs */
 function blCard(){var A=blAct(),n=blD().b.length,sub=A?A.b.name+' · semaine '+(A.k+1)+' / '+A.b.n:(n?n+' bloc'+(n>1?'s':''):'Prépare tes blocs de force');
  return '<div class="card" onclick="blOpen()" style="display:flex;align-items:center;gap:12px;cursor:pointer">'+ci('grid',22)+'<div style="flex:1;min-width:0"><h3 style="margin:0">Blocs</h3><small class="m">'+esc(sub)+'</small></div><span class="m">›</span></div>'}
 (function(){var t=nbList;nbList=function(){var h=t();return h.replace('</div>','</div>'+blCard())}})();
@@ -1332,7 +1246,6 @@ function blNew(cp){var D=blD(),L=blSort()[0],b={id:uid(),name:'Bloc '+(D.b.lengt
  D.b.push(b);sv();blRef();blView(b.id)}
 function blRef(){var a=$('#bl');if(a){var sc=a.querySelector('.sc'),y=sc.scrollTop;sc.innerHTML=blRoot();sc.scrollTop=y}
  var v=$('#blv');if(v){var b=blB(v.dataset.b);if(!b){v.remove();return}var s2=v.querySelector('.sc'),y2=s2.scrollTop;s2.innerHTML=blBody(b);s2.scrollTop=y2}}
-/* un bloc */
 function blView(id){var e=$('#blv');if(e)e.remove();var b=blB(id);if(!b)return;var s=sheet(b.name,blBody(b));s.id='blv';s.dataset.b=id;var bk=s.querySelector('.bar button');if(bk)bk.setAttribute('onclick','blVBack()')}
 function blVBack(){var e=$('#blv');if(e)e.remove();blRef();nbRefresh()}
 var BTK={},BTO={};
@@ -1364,7 +1277,6 @@ function blAddX(id){var b=blB(id);if(!b)return;
   if(b.x.some(function(z){return z.i==i})){say('Cet exercice est déjà dans le bloc');return}
   var base=Object.assign({},PGDEF),ro=b.x.some(function(z){return pgRo(z)=='p'})?'s':'p';blSort().some(function(o){var z=o.x.find(function(z){return z.i==i});if(z){var p=z.w.slice().reverse().find(function(p){return pgOk(p,pgRo(z))});if(p){base=Object.assign({},PGDEF,JSON.parse(JSON.stringify(p)));ro=pgRo(z);return true}}});
   var w=[];for(var k=0;k<b.n;k++)w.push(JSON.parse(JSON.stringify(base)));b.x.push({i:i,ro:ro,w:w,r:[]});sv();blRef();blEd(id,b.x.length-1,0)})}
-/* réglage d'une semaine */
 var BE=null;
 function blCur(){if(!BE)return null;var b=blB(BE.b),x=b&&b.x[BE.x],p=x&&x.w[BE.k];return p?{b:b,x:x,p:p,k:BE.k,i:x.i}:null}
 function blEd(id,xi,k){var b=blB(id);if(!b||!b.x[xi]||!b.x[xi].w[k])return;BE={b:id,x:xi,k:k};var e0=$('#pge');if(e0)e0.remove();
@@ -1404,7 +1316,6 @@ function blPrev(){var el=$('#blo'),C=blCur();if(!el||!C)return;var ro=pgRo(C.x),
  if(pl.bo.length)o+='<div class="card" style="text-align:center"><small class="m">Back-off · '+pl.bo.length+' × '+pl.bo[0].reps+(pl.bo[0].dp?' · −'+fkg(pl.bo[0].dp)+' %':'')+'</small><h2 style="margin:6px 0;font-size:36px">'+fkg(pl.bo[0].kg)+' kg</h2></div>'}
  if(pl.wu.length)o+='<div class="card"><h3>Échauffement</h3>'+pl.wu.map(function(w){return '<div class="row"><span class="m" style="width:auto;flex:1">'+Math.round(w.pct*100)+' % de la charge de travail</span><b>'+fkg(w.kg)+' kg × '+w.reps+'</b></div>'}).join('')+'</div>';
  el.innerHTML=o}
-/* suivi du bloc en tableau dans le Carnet */
 function blExp(id){var b=blB(id);if(!b)return;var cols=['Semaine','Exercice','Prévu','Fait','Volume (kg)'],rows=[];
  for(var k=0;k<b.n;k++)b.x.forEach(function(x,xi){var ro=pgRo(x),p=x.w[k],pl=pgPl(p,ro),L=x.r&&x.r[k]||[],r=L.length?L[L.length-1]:null,pv='—',fa='—';
   if(ro=='p'){if(pl.top)pv='Top '+fkg(pl.top.kg)+'×'+pl.top.reps+' @'+fkg(pl.top.rpe)+(pl.bo.length?' + '+pl.bo.length+'×'+pl.bo[0].reps+' @ '+fkg(pl.bo[0].kg):'');if(r)fa='Top '+r.top+(r.bo!='—'?' + '+r.bo:'')}
