@@ -1174,13 +1174,13 @@ function clOut(){var el=$('#clo');if(!el)return;var P=clP(),pl=advPlan(P);
  if(pl.wu.length)o+='<div class="card"><h3>Échauffement · '+pl.wu.length+' série'+(pl.wu.length>1?'s':'')+'</h3>'+pl.wu.map(function(w){return '<div class="row"><span class="m" style="width:auto;flex:1">'+Math.round(w.pct*100)+' % du top set</span><b>'+fkg(w.kg)+' kg × '+w.reps+'</b></div>'}).join('')+'</div>';
  el.innerHTML=o}
 function advTogH(x,e){return ''}
-function advRows(x){var e=S.act.exos[x],TG={w:['Échauf.','#8b94a3'],t:['Top set','#f59e0b'],b:['Back-off','#38e8ff']},o='';
+function advRows(x){var e=S.act.exos[x],TG={w:['Échauf.','#8b94a3'],t:['Top set','#f59e0b'],b:['Back-off','#38e8ff']},o='<div class="row m" style="font-size:12px"><span style="width:56px;flex:0 0 56px"></span><b style="flex:1;text-align:center">KG</b><b style="flex:1;text-align:center">REPS</b><b style="width:56px;flex:0 0 56px;text-align:center">RPE</b><b style="width:46px"></b></div>';
  e.sets.forEach(function(s,j){var t=s.ty,g=TG[t]||['Série','#8b94a3'],hd=(j==0||(e.sets[j-1].ty!=t));
   o+='<div class="row"><span onclick="advDel('+x+','+j+')" style="width:56px;flex:0 0 56px;font-size:11px;font-weight:700;letter-spacing:.3px;color:'+g[1]+';cursor:pointer">'+g[0]+'</span>'
-  +'<input type="number" inputmode="decimal" placeholder="kg" value="'+(s.kg===undefined?'':s.kg)+'" onchange="up('+x+','+j+',\'kg\',this.value)">'
-  +'<input type="number" inputmode="decimal" placeholder="reps" value="'+(s.reps===undefined?'':s.reps)+'" onchange="up('+x+','+j+',\'reps\',this.value)">'
+  +'<input type="number" inputmode="decimal" placeholder="kg" style="min-width:0" value="'+(s.kg===undefined?'':s.kg)+'" onchange="up('+x+','+j+',\'kg\',this.value)">'
+  +'<input type="number" inputmode="decimal" placeholder="reps" style="min-width:0" value="'+(s.reps===undefined?'':s.reps)+'" onchange="up('+x+','+j+',\'reps\',this.value)">'
   +(t=='w'?'<span style="width:56px;flex:0 0 56px"></span>':'<input type="number" inputmode="decimal" step="0.5" placeholder="'+(s.tr||'RPE')+'" value="'+(s.rpe===undefined?'':s.rpe)+'" onchange="up('+x+','+j+',\'rpe\',this.value)" style="width:56px;flex:0 0 56px;padding:10px 6px">')
-  +'<button class="ok '+(s.d?'on':'')+'" onclick="val('+x+','+j+')">✓</button></div>'});
+  +'<button class="ok '+(s.d?'on':'')+'" style="flex:0 0 46px;width:46px" onclick="val('+x+','+j+')">✓</button></div>'});
  var sec=!e.sets.some(function(s){return s.ty=='t'||s.ty=='b'}),bt=function(t,l){return '<button class="btn" style="padding:9px 4px;font-size:12px;margin:0" onclick="advAdd('+x+',\''+t+'\')">'+l+'</button>'};
  return o+'<div style="display:flex;gap:6px;margin-top:8px">'+bt('w','+ Échauf.')+(sec?bt('s','+ Série'):bt('t','+ Top set')+bt('b','+ Back-off'))+'</div>'}
 function advAdd(x,ty){var e=S.act.exos[x],R={w:0,t:1,b:2},at=0,p=null;
@@ -1376,5 +1376,13 @@ function blExp(id){var b=blB(id);if(!b)return;var cols=['Semaine','Exercice','Pr
  }
  document.addEventListener('touchend',end,{capture:true});
  document.addEventListener('touchcancel',end,{capture:true});
+})();
+
+(function(){
+ document.addEventListener('focusout',function(e){
+  var t=e.target;if(!t||!/^(INPUT|TEXTAREA)$/.test(t.tagName))return;
+  setTimeout(function(){try{if(document.activeElement===t)return;var v=t.value;t.value='';t.value=v}catch(_){}},0)
+ },true);
+ document.addEventListener('beforeinput',function(e){if(e.inputType==='historyUndo'||e.inputType==='historyRedo')e.preventDefault()},true);
 })();
 
