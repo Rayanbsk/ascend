@@ -1273,7 +1273,7 @@ window.exSwap=function(x){var a=S.act;if(!a||!a.exos[x])return;
   var bar=el.querySelector('.bar');
   if(bar&&!bar.querySelector('.wdn')){var b=document.createElement('button');b.className='ico wdn';b.innerHTML=CH;b.setAttribute('onclick','wMin()');b.style.cssText='margin-right:6px';bar.insertBefore(b,bar.firstChild);
    var tt=bar.children[1];if(tt)tt.style.cssText=(tt.style.cssText||'')+';flex:1;text-align:left'}
-  [].slice.call(el.querySelectorAll('.sc > .card')).forEach(function(card,x){var e=a.exos[x];if(!e)return;
+  [].slice.call(el.querySelectorAll('.sc > .card:not(.wu)')).forEach(function(card,x){var e=a.exos[x];if(!e)return;
    var hd=card.firstElementChild,nm=hd&&hd.firstElementChild;if(!hd||!nm)return;
    var wrap=document.createElement('div');wrap.className='xh';
    var ch=document.createElement('button');ch.className='xch'+(e.col?' on':'');ch.innerHTML=CH;ch.setAttribute('onclick','xTog('+x+')');
