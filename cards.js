@@ -1269,7 +1269,7 @@ window.exSwap=function(x){var a=S.act;if(!a||!a.exos[x])return;
    var done=e.sets.some(function(s){return s.d||(s.kg!==''&&s.kg!==undefined)||(s.reps!==''&&s.reps!==undefined)||(s.sec!==''&&s.sec!==undefined)});
    if(done)ask('Remplacer cet exercice ? Les séries déjà saisies seront effacées. Ta séance enregistrée ne change pas.',go);else go()})};
  var w0=wR;
- wR=function(){w0();var a=S.act,el=$('#wk');if(!a||!el)return;
+ wR=function(){w0();var a=S.act,el=$('#wk');if(!a||!el||!el.querySelector('.stats'))return;
   var bar=el.querySelector('.bar');
   if(bar&&!bar.querySelector('.wdn')){var b=document.createElement('button');b.className='ico wdn';b.innerHTML=CH;b.setAttribute('onclick','wMin()');b.style.cssText='margin-right:6px';bar.insertBefore(b,bar.firstChild);
    var tt=bar.children[1];if(tt)tt.style.cssText=(tt.style.cssText||'')+';flex:1;text-align:left'}
@@ -1303,7 +1303,7 @@ window.exSwap=function(x){var a=S.act;if(!a||!a.exos[x])return;
  setInterval(function(){rUp();document.body.classList.toggle('wmin',!!(S.act&&S.act.min));if(S.act&&S.act.min)wMiniT();else if(!S.act){var m=$('#wmini');if(m)m.style.display='none'}},1000);
  var s0=wStart;
  wStart=function(id){s0(id);if(S.act&&!S.act.min)wApply()};
- try{if(S.act)wR()}catch(e){}
+ if(S.act)wR();
 })();
 
 try{applyTh()}catch(e){}
